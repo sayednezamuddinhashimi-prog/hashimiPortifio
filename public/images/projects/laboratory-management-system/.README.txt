@@ -1,0 +1,11 @@
+This directory should contain actual screenshots of the Laboratory Management System application.
+
+Required screenshots:
+- dashboard.png - Main dashboard view
+- patients.png - Patient records management
+- tests.png - Laboratory test catalog
+- orders.png - Test orders interface
+- invoices.png - Invoice generation and management
+- reports.png - Reports and analytics
+
+Please add real screenshots from your application to replace this placeholder.

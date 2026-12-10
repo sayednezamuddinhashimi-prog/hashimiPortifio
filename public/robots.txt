@@ -1,0 +1,11 @@
+# robots.txt for Sayed Nezamuddin Hashimi Portfolio
+# Replace https://yourdomain.com with your actual domain after deployment
+
+User-agent: *
+Allow: /
+
+# Disallow if needed
+# Disallow: /private/
+
+# Sitemap location (update with actual domain)
+Sitemap: https://yourdomain.com/sitemap.xml
