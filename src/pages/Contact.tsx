@@ -1,10 +1,13 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { ChevronDown, ChevronUp, Mail, Github, Linkedin, Copy, Check, Send } from 'lucide-react'
+import { ChevronDown, ChevronUp, Mail, Github, Linkedin, Copy, Check, Send, Video } from 'lucide-react'
 import TiltCard from '../components/UI/TiltCard'
+import { useTranslation } from '../contexts/LanguageContext'
 
 const Contact = () => {
+  const { t, language } = useTranslation()
+  const isRTL = language === 'da' || language === 'ps'
   const [mounted, setMounted] = useState(false)
   const [openFaq, setOpenFaq] = useState<number | null>(null)
   const [copied, setCopied] = useState(false)
@@ -62,54 +65,54 @@ const Contact = () => {
   const contactInfo = [
     {
       icon: Mail,
-      label: 'Email',
+      label: t('contact.email'),
       value: 'sayednezamuddinhashimi@gmail.com',
       link: 'mailto:sayednezamuddinhashimi@gmail.com',
       external: false,
     },
     {
       icon: Github,
-      label: 'GitHub',
+      label: t('contact.github'),
       value: 'sayednezamuddinhashimi-prog',
       link: 'https://github.com/sayednezamuddinhashimi-prog',
       external: true,
     },
     {
       icon: Linkedin,
-      label: 'LinkedIn',
-      value: 'Sayed Nezamuddin Hashimi',
+      label: t('contact.linkedin'),
+      value: t('hero.name'),
       link: 'https://www.linkedin.com/in/sayed-nezamuddin-hashimi-561118398',
       external: true,
     },
   ]
 
   const projectTypes = [
-    'Website Development',
-    'Custom Software Development',
-    'Database Solutions',
-    'Data Analysis',
-    'Machine Learning',
-    'Collaboration',
-    'General Inquiry',
-    'Other',
+    t('contact.projectTypes.website'),
+    t('contact.projectTypes.software'),
+    t('contact.projectTypes.database'),
+    t('contact.projectTypes.data'),
+    t('contact.projectTypes.ml'),
+    t('contact.projectTypes.collaboration'),
+    t('contact.projectTypes.inquiry'),
+    t('contact.projectTypes.other'),
   ]
 
   const faqs = [
     {
-      question: 'How can I discuss a project with you?',
-      answer: 'You can reach out through the contact form on this page or email me directly at sayednezamuddinhashimi@gmail.com. I typically respond within 24-48 hours. Include details about your project idea, main features, and any specific requirements you have in mind.',
+      question: t('contact.faq.q1.question'),
+      answer: t('contact.faq.q1.answer'),
     },
     {
-      question: 'What information should I include in my message?',
-      answer: 'The more details you provide, the better I can understand your needs. Include your project idea, main features you want, target users, preferred technologies (if any), and your timeline. If you have examples of similar projects or design references, those are helpful too.',
+      question: t('contact.faq.q2.question'),
+      answer: t('contact.faq.q2.answer'),
     },
     {
-      question: 'Can I contact you about collaboration?',
-      answer: 'Absolutely! I am always interested in collaboration opportunities, especially in web development, software development, and data science projects. Feel free to reach out with your collaboration idea and we can discuss how we might work together.',
+      question: t('contact.faq.q3.question'),
+      answer: t('contact.faq.q3.answer'),
     },
     {
-      question: 'Can I ask about a software development idea?',
-      answer: 'Yes, I am happy to discuss software development ideas and provide technical guidance. Whether you are in the early planning stages or have a specific concept in mind, I can help you think through the technical approach and implementation possibilities.',
+      question: t('contact.faq.q4.question'),
+      answer: t('contact.faq.q4.answer'),
     },
   ]
 
@@ -127,42 +130,42 @@ const Contact = () => {
     const newErrors: Record<string, string> = {}
 
     if (!formState.fullName.trim()) {
-      newErrors.fullName = 'Full name is required'
+      newErrors.fullName = t('contact.form.fullNameRequired')
     } else if (formState.fullName.trim().length < 2) {
-      newErrors.fullName = 'Full name must be at least 2 characters'
+      newErrors.fullName = t('contact.form.fullNameMin')
     } else if (formState.fullName.trim().length > 100) {
-      newErrors.fullName = 'Full name must be less than 100 characters'
+      newErrors.fullName = t('contact.form.fullNameMax')
     }
 
     if (!formState.email.trim()) {
-      newErrors.email = 'Email is required'
+      newErrors.email = t('contact.form.emailRequired')
     } else {
       const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
       if (!emailRegex.test(formState.email)) {
-        newErrors.email = 'Please enter a valid email address'
+        newErrors.email = t('contact.form.emailInvalid')
       }
     }
 
     if (!formState.subject.trim()) {
-      newErrors.subject = 'Subject is required'
+      newErrors.subject = t('contact.form.subjectRequired')
     } else if (formState.subject.trim().length < 5) {
-      newErrors.subject = 'Subject must be at least 5 characters'
+      newErrors.subject = t('contact.form.subjectMin')
     } else if (formState.subject.trim().length > 200) {
-      newErrors.subject = 'Subject must be less than 200 characters'
+      newErrors.subject = t('contact.form.subjectMax')
     }
 
     if (!formState.message.trim()) {
-      newErrors.message = 'Message is required'
+      newErrors.message = t('contact.form.messageRequired')
     } else if (formState.message.trim().length < 20) {
-      newErrors.message = 'Message must be at least 20 characters'
+      newErrors.message = t('contact.form.messageMin')
     } else if (formState.message.trim().length > 2000) {
-      newErrors.message = 'Message must be less than 2000 characters'
+      newErrors.message = t('contact.form.messageMax')
     }
 
     // CAPTCHA validation
     const correctAnswer = captchaQuestion.num1 + captchaQuestion.num2
     if (!formState.captchaAnswer || parseInt(formState.captchaAnswer) !== correctAnswer) {
-      newErrors.captcha = 'Incorrect answer. Please try again.'
+      newErrors.captcha = t('contact.form.captchaError')
     }
 
     setErrors(newErrors)
@@ -241,13 +244,16 @@ const Contact = () => {
   }
 
   return (
-    <div className="min-h-screen bg-contact futuristic-bg">
+    <div className="min-h-screen bg-contact futuristic-bg relative">
       {/* Background Elements */}
-      <div className="bg-contact-wave" />
-      <div className="bg-contact-particle" />
-      <div className="bg-contact-particle" />
-      <div className="bg-contact-particle" />
-      <div className="bg-contact-particle" />
+      <div className="bg-contact-wave absolute inset-0 pointer-events-none z-0" />
+      <div className="bg-contact-particle absolute inset-0 pointer-events-none z-0" />
+      <div className="bg-contact-particle absolute inset-0 pointer-events-none z-0" />
+      <div className="bg-contact-particle absolute inset-0 pointer-events-none z-0" />
+      <div className="bg-contact-particle absolute inset-0 pointer-events-none z-0" />
+      
+      {/* Content */}
+      <div className="relative z-10">
       
       {/* Contact Hero Section */}
       <section className="relative py-20 md:py-32 overflow-hidden">
@@ -259,11 +265,11 @@ const Contact = () => {
             className="max-w-6xl mx-auto text-center"
           >
             <motion.h1 variants={itemVariants} className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-text-primary mb-6">
-              Let's Start a <span className="gradient-text">Conversation</span>
+              {t('contact.hero.title')} <span className="gradient-text">{t('contact.hero.titleHighlight')}</span>
             </motion.h1>
             
             <motion.p variants={itemVariants} className="text-lg md:text-xl text-text-secondary max-w-3xl mx-auto mb-8 leading-relaxed">
-              Have a project idea, a question, or an opportunity to collaborate? I'd be happy to hear from you. Let's discuss how we can turn your ideas into practical digital solutions.
+              {t('contact.hero.description')}
             </motion.p>
           </motion.div>
         </div>
@@ -280,7 +286,7 @@ const Contact = () => {
             className="max-w-6xl mx-auto"
           >
             <motion.h2 variants={itemVariants} className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-text-primary mb-12 text-center">
-              Get in <span className="gradient-text">Touch</span>
+              {t('contact.touch.title')} <span className="gradient-text">{t('contact.touch.titleHighlight')}</span>
             </motion.h2>
             
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -307,7 +313,7 @@ const Contact = () => {
                           
                           <p className="text-base text-text-secondary mb-4 break-all">{info.value}</p>
                           
-                          {info.label === 'Email' && (
+                          {info.label === t('contact.email') && (
                             <button
                               onClick={(e) => { e.preventDefault(); copyEmail() }}
                               className="inline-flex items-center gap-2 text-sm text-accent-blue hover:text-accent-violet transition-colors"
@@ -315,12 +321,12 @@ const Contact = () => {
                               {copied ? (
                                 <>
                                   <Check size={16} />
-                                  <span>Copied!</span>
+                                  <span>{t('contact.copied')}</span>
                                 </>
                               ) : (
                                 <>
                                   <Copy size={16} />
-                                  <span>Copy email</span>
+                                  <span>{t('contact.copyEmail')}</span>
                                 </>
                               )}
                             </button>
@@ -347,11 +353,11 @@ const Contact = () => {
             className="max-w-4xl mx-auto"
           >
             <motion.h2 variants={itemVariants} className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-text-primary mb-12 text-center">
-              Send a <span className="gradient-text">Message</span>
+              {t('contact.form.title')} <span className="gradient-text">{t('contact.form.titleHighlight')}</span>
             </motion.h2>
             
             <motion.div variants={itemVariants}>
-              <form onSubmit={handleSubmit} className="relative bg-background-secondary/30 backdrop-blur-sm p-8 md:p-16 rounded-2xl">
+              <form onSubmit={handleSubmit} className="relative bg-background-secondary/30 backdrop-blur-sm p-8 md:p-16 rounded-2xl" dir={isRTL ? 'rtl' : 'ltr'}>
                 {/* Honeypot field for bot detection */}
                 <input
                   type="text"
@@ -381,7 +387,7 @@ const Contact = () => {
                       transition={{ delay: 0.2 }}
                       className="text-3xl font-semibold text-text-primary mb-4"
                     >
-                      Message Sent Successfully!
+                      {t('contact.form.success.title')}
                     </motion.h3>
                     <motion.p
                       initial={{ opacity: 0, y: 20 }}
@@ -389,7 +395,7 @@ const Contact = () => {
                       transition={{ delay: 0.3 }}
                       className="text-lg text-text-secondary mb-8 max-w-md mx-auto"
                     >
-                      Thank you for reaching out. I'll get back to you as soon as possible.
+                      {t('contact.form.success.description')}
                     </motion.p>
                     <motion.button
                       initial={{ opacity: 0, y: 20 }}
@@ -403,7 +409,7 @@ const Contact = () => {
                       className="inline-flex items-center gap-2 px-6 py-3 bg-accent-blue text-white font-medium rounded-xl hover:bg-accent-blue/90 transition-all duration-300 hover:shadow-lg hover:shadow-accent-blue/25"
                     >
                       <Send size={18} />
-                      <span>Send Another Message</span>
+                      <span>{t('contact.form.success.sendAnother')}</span>
                     </motion.button>
                   </motion.div>
                 ) : (
@@ -420,11 +426,11 @@ const Contact = () => {
                             fontSize: isFieldFocusedOrFilled('fullName') ? '11px' : '15px',
                             color: isFieldFocusedOrFilled('fullName') ? (errors.fullName ? '#ef4444' : '#3b82f6') : '#9ca3af'
                           }}
-                          className={`absolute left-0 pointer-events-none transition-all duration-300 font-medium ${
+                          className={`absolute ${isRTL ? 'right-0' : 'left-0'} pointer-events-none transition-all duration-300 font-medium ${
                             isFieldFocusedOrFilled('fullName') ? 'text-accent-blue' : 'text-text-muted'
                           }`}
                         >
-                          Full Name <span className="text-red-500">*</span>
+                          {t('contact.form.fullName')} <span className="text-red-500">*</span>
                         </motion.label>
                         <div className="relative">
                           <input
@@ -450,7 +456,7 @@ const Contact = () => {
                             }}
                           />
                           <motion.div
-                            className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-accent-blue via-accent-violet to-accent-cyan"
+                            className={`absolute bottom-0 ${isRTL ? 'right-0' : 'left-0'} h-0.5 bg-gradient-to-r from-accent-blue via-accent-violet to-accent-cyan`}
                             initial={{ width: '0%' }}
                             animate={{ width: focusedField === 'fullName' ? '100%' : '0%' }}
                             transition={{ duration: 0.4, ease: 'easeInOut' }}
@@ -480,11 +486,11 @@ const Contact = () => {
                             fontSize: isFieldFocusedOrFilled('email') ? '11px' : '15px',
                             color: isFieldFocusedOrFilled('email') ? (errors.email ? '#ef4444' : '#3b82f6') : '#9ca3af'
                           }}
-                          className={`absolute left-0 pointer-events-none transition-all duration-300 font-medium ${
+                          className={`absolute ${isRTL ? 'right-0' : 'left-0'} pointer-events-none transition-all duration-300 font-medium ${
                             isFieldFocusedOrFilled('email') ? 'text-accent-blue' : 'text-text-muted'
                           }`}
                         >
-                          Email Address <span className="text-red-500">*</span>
+                          {t('contact.form.email')} <span className="text-red-500">*</span>
                         </motion.label>
                         <div className="relative">
                           <input
@@ -510,7 +516,7 @@ const Contact = () => {
                             }}
                           />
                           <motion.div
-                            className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-accent-blue via-accent-violet to-accent-cyan"
+                            className={`absolute bottom-0 ${isRTL ? 'right-0' : 'left-0'} h-0.5 bg-gradient-to-r from-accent-blue via-accent-violet to-accent-cyan`}
                             initial={{ width: '0%' }}
                             animate={{ width: focusedField === 'email' ? '100%' : '0%' }}
                             transition={{ duration: 0.4, ease: 'easeInOut' }}
@@ -543,11 +549,11 @@ const Contact = () => {
                             fontSize: isFieldFocusedOrFilled('subject') ? '11px' : '15px',
                             color: isFieldFocusedOrFilled('subject') ? (errors.subject ? '#ef4444' : '#3b82f6') : '#9ca3af'
                           }}
-                          className={`absolute left-0 pointer-events-none transition-all duration-300 font-medium ${
+                          className={`absolute ${isRTL ? 'right-0' : 'left-0'} pointer-events-none transition-all duration-300 font-medium ${
                             isFieldFocusedOrFilled('subject') ? 'text-accent-blue' : 'text-text-muted'
                           }`}
                         >
-                          Subject <span className="text-red-500">*</span>
+                          {t('contact.form.subject')} <span className="text-red-500">*</span>
                         </motion.label>
                         <div className="relative">
                           <input
@@ -573,7 +579,7 @@ const Contact = () => {
                             }}
                           />
                           <motion.div
-                            className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-accent-blue via-accent-violet to-accent-cyan"
+                            className={`absolute bottom-0 ${isRTL ? 'right-0' : 'left-0'} h-0.5 bg-gradient-to-r from-accent-blue via-accent-violet to-accent-cyan`}
                             initial={{ width: '0%' }}
                             animate={{ width: focusedField === 'subject' ? '100%' : '0%' }}
                             transition={{ duration: 0.4, ease: 'easeInOut' }}
@@ -599,7 +605,7 @@ const Contact = () => {
                           htmlFor="projectType"
                           className="block text-xs font-medium text-text-muted mb-2"
                         >
-                          Project Type
+                          {t('contact.form.projectType')}
                         </label>
                         <div className="relative">
                           <button
@@ -617,7 +623,7 @@ const Contact = () => {
                             }}
                           >
                             <span className={formState.projectType ? 'text-text-primary' : 'text-text-muted'}>
-                              {formState.projectType || 'Select a project type'}
+                              {formState.projectType || t('contact.form.selectProjectType')}
                             </span>
                             <motion.div
                               animate={{ rotate: dropdownOpen ? 180 : 0 }}
@@ -672,11 +678,11 @@ const Contact = () => {
                           fontSize: isFieldFocusedOrFilled('budget') ? '11px' : '15px',
                           color: isFieldFocusedOrFilled('budget') ? '#3b82f6' : '#9ca3af'
                         }}
-                        className={`absolute left-0 pointer-events-none transition-all duration-300 font-medium ${
+                        className={`absolute ${isRTL ? 'right-0' : 'left-0'} pointer-events-none transition-all duration-300 font-medium ${
                           isFieldFocusedOrFilled('budget') ? 'text-accent-blue' : 'text-text-muted'
                         }`}
                       >
-                        Budget <span className="text-text-muted text-xs">(Optional)</span>
+                        {t('contact.form.budget')} <span className="text-text-muted text-xs">{t('contact.form.budgetOptional')}</span>
                       </motion.label>
                       <div className="relative">
                         <input
@@ -698,7 +704,7 @@ const Contact = () => {
                           }}
                         />
                         <motion.div
-                          className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-accent-blue via-accent-violet to-accent-cyan"
+                          className={`absolute bottom-0 ${isRTL ? 'right-0' : 'left-0'} h-0.5 bg-gradient-to-r from-accent-blue via-accent-violet to-accent-cyan`}
                           initial={{ width: '0%' }}
                           animate={{ width: focusedField === 'budget' ? '100%' : '0%' }}
                           transition={{ duration: 0.4, ease: 'easeInOut' }}
@@ -716,11 +722,11 @@ const Contact = () => {
                           fontSize: isFieldFocusedOrFilled('message') ? '11px' : '15px',
                           color: isFieldFocusedOrFilled('message') ? (errors.message ? '#ef4444' : '#3b82f6') : '#9ca3af'
                         }}
-                        className={`absolute left-0 pointer-events-none transition-all duration-300 font-medium ${
+                        className={`absolute ${isRTL ? 'right-0' : 'left-0'} pointer-events-none transition-all duration-300 font-medium ${
                           isFieldFocusedOrFilled('message') ? 'text-accent-blue' : 'text-text-muted'
                         }`}
                       >
-                        Message <span className="text-red-500">*</span>
+                        {t('contact.form.message')} <span className="text-red-500">*</span>
                       </motion.label>
                       <div className="relative">
                         <textarea
@@ -742,7 +748,7 @@ const Contact = () => {
                           }}
                         />
                         <motion.div
-                          className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-accent-blue via-accent-violet to-accent-cyan"
+                          className={`absolute bottom-0 ${isRTL ? 'right-0' : 'left-0'} h-0.5 bg-gradient-to-r from-accent-blue via-accent-violet to-accent-cyan`}
                           initial={{ width: '0%' }}
                           animate={{ width: focusedField === 'message' ? '100%' : '0%' }}
                           transition={{ duration: 0.4, ease: 'easeInOut' }}
@@ -783,11 +789,11 @@ const Contact = () => {
                           fontSize: isFieldFocusedOrFilled('captchaAnswer') ? '11px' : '15px',
                           color: isFieldFocusedOrFilled('captchaAnswer') ? (errors.captcha ? '#ef4444' : '#3b82f6') : '#9ca3af'
                         }}
-                        className={`absolute left-0 pointer-events-none transition-all duration-300 font-medium ${
+                        className={`absolute ${isRTL ? 'right-0' : 'left-0'} pointer-events-none transition-all duration-300 font-medium ${
                           isFieldFocusedOrFilled('captchaAnswer') ? 'text-accent-blue' : 'text-text-muted'
                         }`}
                       >
-                        What is {captchaQuestion.num1} + {captchaQuestion.num2}? <span className="text-red-500">*</span>
+                        {t('contact.form.captcha')} {captchaQuestion.num1} + {captchaQuestion.num2}{!isRTL ? '?' : ''} <span className="text-red-500">*</span>
                       </motion.label>
                       <div className="relative">
                         <input
@@ -809,7 +815,7 @@ const Contact = () => {
                           }}
                         />
                         <motion.div
-                          className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-accent-blue via-accent-violet to-accent-cyan"
+                          className={`absolute bottom-0 ${isRTL ? 'right-0' : 'left-0'} h-0.5 bg-gradient-to-r from-accent-blue via-accent-violet to-accent-cyan`}
                           initial={{ width: '0%' }}
                           animate={{ width: focusedField === 'captchaAnswer' ? '100%' : '0%' }}
                           transition={{ duration: 0.4, ease: 'easeInOut' }}
@@ -852,11 +858,11 @@ const Contact = () => {
                       {isSubmitting ? (
                         <>
                           <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin inline-block mr-2" />
-                          <span>Sending...</span>
+                          <span>{t('contact.form.sending')}</span>
                         </>
                       ) : (
                         <>
-                          <span>Send Message</span>
+                          <span>{t('contact.form.submit')}</span>
                         </>
                       )}
                     </motion.button>
@@ -883,11 +889,11 @@ const Contact = () => {
             className="max-w-4xl mx-auto text-center"
           >
             <motion.h2 variants={itemVariants} className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-text-primary mb-6">
-              Connect on <span className="gradient-text">Social Platforms</span>
+              {t('contact.social.title')} <span className="gradient-text">{t('contact.social.titleHighlight')}</span>
             </motion.h2>
             
             <motion.p variants={itemVariants} className="text-lg text-text-secondary mb-12 max-w-2xl mx-auto">
-              Follow my work and connect with me on professional platforms to stay updated on my projects and activities.
+              {t('contact.social.description')}
             </motion.p>
 
             <motion.div variants={itemVariants} className="flex flex-wrap justify-center gap-4">
@@ -898,7 +904,7 @@ const Contact = () => {
                 className="inline-flex items-center gap-2 px-6 py-3 bg-background-tertiary text-text-primary rounded-lg border border-border-light hover:border-accent-blue/50 transition-all duration-300"
               >
                 <Github size={20} />
-                <span>GitHub</span>
+                <span>{t('contact.github')}</span>
               </a>
               <a
                 href="https://www.linkedin.com/in/sayed-nezamuddin-hashimi-561118398"
@@ -907,14 +913,23 @@ const Contact = () => {
                 className="inline-flex items-center gap-2 px-6 py-3 bg-background-tertiary text-text-primary rounded-lg border border-border-light hover:border-accent-blue/50 transition-all duration-300"
               >
                 <Linkedin size={20} />
-                <span>LinkedIn</span>
+                <span>{t('contact.linkedin')}</span>
+              </a>
+              <a
+                href="https://www.tiktok.com/@www.blackhat317.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-background-tertiary text-text-primary rounded-lg border border-border-light hover:border-accent-violet/50 transition-all duration-300"
+              >
+                <Video size={20} />
+                <span>TikTok</span>
               </a>
               <a
                 href="mailto:sayednezamuddinhashimi@gmail.com"
                 className="inline-flex items-center gap-2 px-6 py-3 bg-background-tertiary text-text-primary rounded-lg border border-border-light hover:border-accent-blue/50 transition-all duration-300"
               >
                 <Mail size={20} />
-                <span>Email</span>
+                <span>{t('contact.email')}</span>
               </a>
             </motion.div>
           </motion.div>
@@ -932,11 +947,11 @@ const Contact = () => {
             className="max-w-6xl mx-auto"
           >
             <motion.h2 variants={itemVariants} className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-text-primary mb-6 text-center">
-              Certifications & <span className="gradient-text">Achievements</span>
+              {t('contact.certifications.title')} <span className="gradient-text">{t('contact.certifications.titleHighlight')}</span>
             </motion.h2>
             
             <motion.p variants={itemVariants} className="text-lg text-text-secondary mb-12 max-w-2xl mx-auto text-center">
-              Professional certifications and key achievements that showcase my expertise and dedication to continuous learning.
+              {t('contact.certifications.description')}
             </motion.p>
 
             <motion.div variants={itemVariants} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -946,8 +961,8 @@ const Contact = () => {
                     <span className="text-2xl">💻</span>
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold text-text-primary mb-2">Web Development</h3>
-                    <p className="text-sm text-text-secondary">Expertise in HTML, CSS, JavaScript, PHP, and Laravel framework for building dynamic web applications.</p>
+                    <h3 className="text-lg font-semibold text-text-primary mb-2">{t('contact.certifications.webDev.title')}</h3>
+                    <p className="text-sm text-text-secondary">{t('contact.certifications.webDev.description')}</p>
                   </div>
                 </div>
               </TiltCard>
@@ -958,8 +973,8 @@ const Contact = () => {
                     <span className="text-2xl">🐍</span>
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold text-text-primary mb-2">Python & Data Science</h3>
-                    <p className="text-sm text-text-secondary">Proficient in Python programming, Pandas for data analysis, and data science methodologies.</p>
+                    <h3 className="text-lg font-semibold text-text-primary mb-2">{t('contact.certifications.python.title')}</h3>
+                    <p className="text-sm text-text-secondary">{t('contact.certifications.python.description')}</p>
                   </div>
                 </div>
               </TiltCard>
@@ -970,8 +985,8 @@ const Contact = () => {
                     <span className="text-2xl">🤖</span>
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold text-text-primary mb-2">AI Certificate</h3>
-                    <p className="text-sm text-text-secondary">Certified in Artificial Intelligence through the Hour of Code competition with comprehensive knowledge of AI concepts and applications.</p>
+                    <h3 className="text-lg font-semibold text-text-primary mb-2">{t('contact.certifications.ai.title')}</h3>
+                    <p className="text-sm text-text-secondary">{t('contact.certifications.ai.description')}</p>
                   </div>
                 </div>
               </TiltCard>
@@ -982,8 +997,8 @@ const Contact = () => {
                     <Github size={24} className="text-white" />
                   </div>
                   <div className="flex-1">
-                    <h3 className="text-lg font-semibold text-text-primary mb-2">Learning Management System (LMS)</h3>
-                    <p className="text-sm text-text-secondary mb-3">Complete LMS project with user management, course tracking, and interactive learning features.</p>
+                    <h3 className="text-lg font-semibold text-text-primary mb-2">{t('contact.certifications.lms.title')}</h3>
+                    <p className="text-sm text-text-secondary mb-3">{t('contact.certifications.lms.description')}</p>
                     <a
                       href="https://github.com/sayednezamuddinhashimi-prog/CompletedProjectByHashimi317/releases/tag/v1.0.0"
                       target="_blank"
@@ -991,7 +1006,7 @@ const Contact = () => {
                       className="inline-flex items-center gap-2 px-6 py-2 bg-gradient-to-r from-accent-blue to-accent-violet text-white text-sm font-semibold rounded-lg hover:shadow-lg hover:shadow-accent-blue/25 transition-all duration-300"
                     >
                       <Github size={16} />
-                      <span>Download from GitHub</span>
+                      <span>{t('contact.certifications.lms.download')}</span>
                     </a>
                   </div>
                 </div>
@@ -1012,7 +1027,7 @@ const Contact = () => {
             className="max-w-3xl mx-auto"
           >
             <motion.h2 variants={itemVariants} className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-text-primary mb-12 text-center">
-              Frequently Asked <span className="gradient-text">Questions</span>
+              {t('contact.faq.title')}
             </motion.h2>
             
             <div className="space-y-4">
@@ -1054,6 +1069,7 @@ const Contact = () => {
           </motion.div>
         </div>
       </section>
+      </div>
     </div>
   )
 }

@@ -2,9 +2,12 @@ import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Database, FileText, Shield, Github } from 'lucide-react'
 import useScrollReveal from '../../hooks/useScrollReveal'
+import { useTranslation } from '../../contexts/LanguageContext'
 
 const FeaturedProjectsPreview = () => {
+  const { t, language } = useTranslation()
   const { ref, isInView } = useScrollReveal()
+  const isRTL = language === 'da' || language === 'ps'
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -30,15 +33,32 @@ const FeaturedProjectsPreview = () => {
 
   const projects = [
     {
-      title: 'Laboratory Management System',
-      description: 'A professional, secure & modern medical laboratory management solution with multi-user support, comprehensive test management, and real-time analytics.',
-      category: 'Desktop Application',
-      technologies: ['HTML5', 'CSS3', 'JavaScript', 'Node.js', 'Express.js', 'SQLite', 'Electron'],
-      features: ['Multi-User Authentication', 'Patient Management', 'Test Catalog', 'Order Processing', 'Results Entry', 'Financial Management', 'Employee Administration', 'Reporting & Analytics', 'Backup & Restore', '2FA Security'],
+      title: t('home.projects.labTitle'),
+      description: t('home.projects.labDescription'),
+      category: t('home.projects.labCategory'),
+      technologies: [
+        t('technologies.html'),
+        t('technologies.css'),
+        t('technologies.javascript'),
+        t('technologies.sqlite'),
+        t('technologies.electron')
+      ],
+      features: [
+        t('home.projects.feature1'),
+        t('home.projects.feature2'),
+        t('home.projects.feature3'),
+        t('home.projects.feature4'),
+        t('home.projects.feature5'),
+        t('home.projects.feature6'),
+        t('home.projects.feature7'),
+        t('home.projects.feature8'),
+        t('home.projects.feature9'),
+        t('home.projects.feature10')
+      ],
       github: 'https://github.com/sayednezamuddinhashimi-prog/CompletedProjectByHashimi317/releases/tag/v1.0.0',
       icon: Database,
       logo: '/images/projects/laboratory-management-system/logo.png',
-      status: 'Completed',
+      status: t('home.projects.status'),
       stats: { modules: 8, users: '100+', year: '2024' },
     },
   ]
@@ -66,10 +86,10 @@ const FeaturedProjectsPreview = () => {
           {/* Section Header */}
           <motion.div variants={itemVariants} className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-text-primary mb-4">
-              Featured <span className="gradient-text">Projects</span>
+              {t('home.projects.title')}
             </h2>
             <p className="text-lg text-text-secondary max-w-2xl mx-auto">
-              Showcasing practical software solutions built with passion and precision
+              {t('home.projects.subtitle')}
             </p>
             <div className="w-24 h-1 bg-gradient-to-r from-accent-blue to-accent-violet mx-auto rounded-full mt-4" />
           </motion.div>
@@ -89,14 +109,14 @@ const FeaturedProjectsPreview = () => {
                         <div className="absolute inset-0 bg-gradient-to-t from-background-primary via-background-primary/50 to-transparent opacity-80" />
                         
                         {/* Category Badge */}
-                        <div className="absolute top-3 left-3">
+                        <div className={`absolute top-3 ${isRTL ? 'right-3' : 'left-3'}`}>
                           <span className="px-2 md:px-3 py-1 bg-accent-blue/20 text-accent-blue text-xs md:text-sm font-medium rounded-full border border-accent-blue/30 backdrop-blur-sm">
                             {project.category}
                           </span>
                         </div>
 
                         {/* Status Badge */}
-                        <div className="absolute top-3 right-3">
+                        <div className={`absolute top-3 ${isRTL ? 'left-3' : 'right-3'}`}>
                           <span className="px-2 md:px-3 py-1 bg-green-500/20 text-green-400 text-xs md:text-sm font-medium rounded-full border border-green-500/30 backdrop-blur-sm flex items-center gap-1">
                             <div className="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse" />
                             {project.status}
@@ -110,11 +130,11 @@ const FeaturedProjectsPreview = () => {
                         <div className="flex flex-wrap gap-4 mb-4 md:mb-6">
                           <div className="flex items-center gap-2 px-3 py-1.5 bg-background-tertiary rounded-lg border border-border-light">
                             <FileText size={14} className="text-accent-blue" />
-                            <span className="text-xs text-text-secondary">{project.stats.modules} Modules</span>
+                            <span className="text-xs text-text-secondary">{project.stats.modules} {t('home.projects.modules')}</span>
                           </div>
                           <div className="flex items-center gap-2 px-3 py-1.5 bg-background-tertiary rounded-lg border border-border-light">
                             <Shield size={14} className="text-accent-violet" />
-                            <span className="text-xs text-text-secondary">{project.stats.users} Users</span>
+                            <span className="text-xs text-text-secondary">{project.stats.users} {t('home.projects.users')}</span>
                           </div>
                           <div className="flex items-center gap-2 px-3 py-1.5 bg-background-tertiary rounded-lg border border-border-light">
                             <span className="text-xs text-text-secondary">{project.stats.year}</span>
@@ -133,7 +153,7 @@ const FeaturedProjectsPreview = () => {
                         <div className="mb-4 md:mb-6">
                           <h4 className="text-xs md:text-sm font-semibold text-text-primary mb-2 md:mb-3 flex items-center gap-2">
                             <FileText size={14} className="text-accent-blue" />
-                            Key Features
+                            {t('home.projects.keyFeatures')}
                           </h4>
                           <div className="flex flex-wrap gap-1.5 md:gap-2">
                             {project.features.map((feature, index) => (
@@ -154,7 +174,7 @@ const FeaturedProjectsPreview = () => {
                         <div className="mb-4 md:mb-6">
                           <h4 className="text-xs md:text-sm font-semibold text-text-primary mb-2 md:mb-3 flex items-center gap-2">
                             <Shield size={14} className="text-accent-violet" />
-                            Technologies
+                            {t('home.projects.technologies')}
                           </h4>
                           <div className="flex flex-wrap gap-1.5 md:gap-2">
                             {project.technologies.map((tech, index) => (
@@ -175,7 +195,7 @@ const FeaturedProjectsPreview = () => {
                         <div className="flex flex-col sm:flex-row gap-3">
                           <Link to="/projects" className="flex-1">
                             <button className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-accent-blue text-white font-medium rounded-md hover:bg-accent-blue/90 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
-                              <span>View Project</span>
+                              <span>{t('home.projects.viewProject')}</span>
                               <ArrowRight size={18} className="hover:translate-x-0.5 transition-transform" />
                             </button>
                           </Link>
@@ -188,7 +208,7 @@ const FeaturedProjectsPreview = () => {
                             >
                               <button className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-accent-violet to-accent-blue text-white font-medium rounded-md hover:opacity-90 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
                                 <Github size={18} />
-                                <span>Download</span>
+                                <span>{t('home.projects.download')}</span>
                               </button>
                             </a>
                           )}
@@ -204,7 +224,7 @@ const FeaturedProjectsPreview = () => {
           <motion.div variants={itemVariants} className="text-center mt-12">
             <Link to="/projects">
               <button className="inline-flex items-center gap-2 px-6 py-3 bg-background-tertiary text-text-primary font-medium rounded-md border border-border-light hover:border-accent-blue hover:text-accent-blue transition-all duration-200">
-                <span>View All Projects</span>
+                <span>{t('home.projects.viewAll')}</span>
                 <ArrowRight size={18} className="hover:translate-x-0.5 transition-transform" />
               </button>
             </Link>

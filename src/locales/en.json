@@ -1,0 +1,667 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "projects": "Projects",
+    "skills": "Skills",
+    "services": "Services",
+    "contact": "Contact"
+  },
+  "footer": {
+    "student": "Computer Science Student",
+    "description": "Building practical digital solutions through creativity, programming, and continuous learning.",
+    "quickLinks": "Quick Links",
+    "connect": "Connect",
+    "copyright": "© 2026 Sayed Nezamuddin Hashimi. All rights reserved."
+  },
+  "hero": {
+    "greeting": "Hello, I'm",
+    "name": "Sayed Nezamuddin Hashimi",
+    "title": "Programmer | Web Developer | Data Science Engineer",
+    "headline": "Building Digital Experiences That Matter.",
+    "description": "I'm a Computer Science student passionate about programming, web development, and creating practical software solutions.",
+    "exploreProjects": "Explore Projects",
+    "contactMe": "Contact Me",
+    "downloadCV": "Download CV",
+    "scrollToExplore": "Scroll to explore"
+  },
+  "home": {
+    "about": {
+      "title": "About Me",
+      "paragraph1": "My name is Sayed Nezamuddin Hashimi. I am currently studying Computer Science at Kabul University, in the Information Systems Department. I have a strong interest in software development and modern technologies.",
+      "paragraph2": "I have learned Python programming and use it for Data Science. I have experience with web development technologies, including HTML, CSS, JavaScript, PHP, and Laravel.",
+      "paragraph3": "I am currently studying Machine Learning and Data Science. I continuously work on improving my technical knowledge and developing practical projects.",
+      "discoverMore": "Discover More About Me",
+      "programming": "Programming",
+      "programmingDesc": "Building efficient and elegant solutions",
+      "webDev": "Web Development",
+      "webDevDesc": "Creating modern web applications",
+      "dataScience": "Data Science",
+      "dataScienceDesc": "Exploring machine learning and analytics",
+      "softwareProjects": "Software Projects",
+      "softwareProjectsDesc": "Creating practical applications"
+    },
+    "projects": {
+      "title": "Featured Projects",
+      "subtitle": "Showcasing practical software solutions built with passion and precision",
+      "viewProject": "View Project",
+      "download": "Download",
+      "viewAll": "View All Projects",
+      "keyFeatures": "Key Features",
+      "technologies": "Technologies",
+      "modules": "Modules",
+      "users": "Users",
+      "labTitle": "Laboratory Management System",
+      "labDescription": "A professional, secure & modern medical laboratory management solution with multi-user support, comprehensive test management, and real-time analytics.",
+      "labCategory": "Desktop Application",
+      "status": "Completed",
+      "feature1": "Multi-User Authentication",
+      "feature2": "Patient Management",
+      "feature3": "Test Catalog",
+      "feature4": "Order Processing",
+      "feature5": "Results Entry",
+      "feature6": "Financial Management",
+      "feature7": "Employee Administration",
+      "feature8": "Reporting & Analytics",
+      "feature9": "Backup & Restore",
+      "feature10": "2FA Security"
+    },
+    "skills": {
+      "title": "My Skills",
+      "subtitle": "Technologies and tools I work with",
+      "exploreAll": "Explore All Skills",
+      "programming": {
+        "title": "Programming",
+        "python": "Python",
+        "java": "Java",
+        "javascript": "JavaScript"
+      },
+      "webDevelopment": {
+        "title": "Web Development",
+        "html": "HTML",
+        "css": "CSS",
+        "javascript": "JavaScript",
+        "php": "PHP",
+        "laravel": "Laravel",
+        "mysql": "MySQL"
+      },
+      "dataScience": {
+        "title": "Data Science",
+        "python": "Python for Data Science"
+      },
+      "database": {
+        "title": "Database",
+        "mysql": "MySQL",
+        "sqlite": "SQLite"
+      }
+    },
+    "services": {
+      "title": "My Services",
+      "subtitle": "Digital solutions I offer",
+      "service1": {
+        "title": "Website Development",
+        "description": "Creating modern, responsive websites that represent your brand and engage your audience.",
+        "tech1": "HTML",
+        "tech2": "CSS",
+        "tech3": "JavaScript"
+      },
+      "service2": {
+        "title": "Web Application Development",
+        "description": "Building dynamic web applications with interactive features and robust functionality.",
+        "tech1": "React",
+        "tech2": "PHP",
+        "tech3": "Laravel"
+      },
+      "service3": {
+        "title": "Database Design and Management",
+        "description": "Designing efficient database structures and managing data for optimal performance.",
+        "tech1": "SQL",
+        "tech2": "SQLite",
+        "tech3": "Data Modeling"
+      },
+      "service4": {
+        "title": "Custom Software Solutions",
+        "description": "Developing tailored software solutions to meet specific business requirements.",
+        "tech1": "Python",
+        "tech2": "Java",
+        "tech3": "Desktop Apps"
+      },
+      "service5": {
+        "title": "Responsive Frontend Development",
+        "description": "Creating user-friendly interfaces that work seamlessly across all devices.",
+        "tech1": "React",
+        "tech2": "CSS",
+        "tech3": "Tailwind"
+      },
+      "service6": {
+        "title": "Business Management Systems",
+        "description": "Building comprehensive systems for managing business operations and workflows.",
+        "tech1": "Python",
+        "tech2": "Tkinter",
+        "tech3": "SQLite"
+      },
+      "discussProject": "Discuss Your Project",
+      "technologies": {
+        "html": "HTML",
+        "css": "CSS",
+        "javascript": "JavaScript",
+        "php": "PHP",
+        "laravel": "Laravel",
+        "nodejs": "Node.js",
+        "electron": "Electron",
+        "python": "Python",
+        "pandas": "Pandas",
+        "numpy": "NumPy",
+        "sqlite": "SQLite",
+        "react": "React",
+        "sql": "SQL",
+        "dataModeling": "Data Modeling",
+        "java": "Java",
+        "desktopApps": "Desktop Apps",
+        "tailwind": "Tailwind",
+        "tkinter": "Tkinter"
+      }
+    },
+    "contact": {
+      "title": "Have an Idea?",
+      "subtitle": "Let's Build Something Great",
+      "description": "I'm always excited to work on new projects and collaborate with creative minds. Whether you have a specific project in mind or just want to discuss possibilities, let's connect and bring your ideas to life.",
+      "getInTouch": "Get In Touch",
+      "viewWork": "View My Work",
+      "available": "Available for projects",
+      "fastResponse": "Fast response time",
+      "quality": "Quality guaranteed"
+    }
+  },
+  "about": {
+    "title": "About Me",
+    "subtitle": "Get to know me better",
+    "description": "I'm a Computer Science student with a passion for programming and web development. I enjoy building practical software solutions and continuously learning new technologies.",
+    "tagline": "Curious Mind. Creative Developer. Continuous Learner.",
+    "biography": {
+      "title": "Biography",
+      "paragraph1": "My name is Sayed Nezamuddin Hashimi. I am currently studying Computer Science at Kabul University, in the Information Systems Department. I have a strong interest in software development and modern technologies.",
+      "paragraph2": "I have learned Python programming and use it for Data Science. I have experience with web development technologies, including HTML, CSS, JavaScript, PHP, and Laravel.",
+      "paragraph3": "I am currently studying Machine Learning and Data Science. I continuously work on improving my technical knowledge and developing practical projects."
+    },
+    "education": {
+      "title": "Education",
+      "university": "Kabul University",
+      "faculty": "Computer Science",
+      "department": "Information Systems (IS)",
+      "degree": "Bachelor's Degree",
+      "status": "Currently Studying"
+    },
+    "skills": {
+      "title": "Skills",
+      "programming": {
+        "title": "Programming",
+        "python": "Python",
+        "java": "Java",
+        "javascript": "JavaScript"
+      },
+      "webDevelopment": {
+        "title": "Web Development",
+        "html": "HTML",
+        "css": "CSS",
+        "javascript": "JavaScript",
+        "php": "PHP",
+        "laravel": "Laravel",
+        "mysql": "MySQL"
+      },
+      "dataScience": {
+        "title": "Data Science",
+        "python": "Python for Data Science"
+      },
+      "currentlyLearning": {
+        "title": "Currently Learning",
+        "ml": "Machine Learning",
+        "dataScience": "Data Science",
+        "mlAlgorithms": "Machine Learning algorithms and practical applications"
+      }
+    },
+    "technologies": {
+      "title": "Technologies and Tools",
+      "python": "Python",
+      "java": "Java",
+      "javascript": "JavaScript",
+      "php": "PHP",
+      "html": "HTML5",
+      "css": "CSS3",
+      "laravel": "Laravel",
+      "numpy": "NumPy",
+      "pandas": "Pandas",
+      "matplotlib": "Matplotlib",
+      "scipy": "SciPy",
+      "electron": "Electron",
+      "sqlite": "SQLite",
+      "jwt": "JWT",
+      "socketio": "Socket.IO"
+    },
+    "introduction": "I'm a Computer Science student with a deep passion for programming and software development. My journey began with curiosity about how technology works, and it has evolved into a commitment to building practical, user-friendly solutions.",
+    "story": {
+      "title": "My Story",
+      "paragraph1": "My interest in technology and software development started with a simple curiosity: how do the applications and systems we use every day actually work? This question led me to explore programming, and I quickly discovered the satisfaction of building something from nothing but code.",
+      "paragraph2": "Through practical projects, I've learned that programming is not just about writing code—it's about solving problems, thinking logically, and creating solutions that make people's lives easier. Each project I work on teaches me something new, whether it's a new technology, a better way to structure code, or a different approach to problem-solving.",
+      "paragraph3": "I'm particularly interested in building useful digital solutions that have real-world impact. Whether it's a web application, a data analysis tool, or a system that helps manage information, I find fulfillment in creating things that people can actually use and benefit from.",
+      "paragraph4": "My learning mindset is simple: stay curious, keep building, and never stop improving. Technology evolves rapidly, and I believe the best way to grow is to continuously challenge myself with new projects and technologies."
+    },
+    "technicalInterests": "Technical Interests",
+    "interests": {
+      "webDev": { "title": "Web Development", "description": "Building modern, responsive web applications" },
+      "softwareDev": { "title": "Software Development", "description": "Creating practical software solutions" },
+      "dataScience": { "title": "Data Science", "description": "Exploring data analysis and machine learning" }
+    },
+    "philosophy": "Development Philosophy",
+    "philosophyItems": {
+      "cleanCode": { "title": "Clean Code", "description": "Writing maintainable and readable code" },
+      "problemSolving": { "title": "Problem Solving", "description": "Addressing real-world challenges" },
+      "continuousLearning": { "title": "Continuous Learning", "description": "Always improving technical skills" },
+      "userFocused": { "title": "User-Focused", "description": "Building intuitive applications" },
+      "practicalLearning": { "title": "Practical Learning", "description": "Growing through hands-on projects" }
+    },
+    "learningJourney": {
+      "title": "Learning Journey",
+      "fundamentals": {
+        "title": "Programming Fundamentals",
+        "description": "Started with Python and Java, learning core programming concepts, data structures, and algorithms."
+      },
+      "webDev": {
+        "title": "Web Development",
+        "description": "Expanded into web technologies including HTML, CSS, JavaScript, PHP, and Laravel frameworks."
+      },
+      "projects": {
+        "title": "Practical Projects",
+        "description": "Built the Laboratory Management System, a professional medical laboratory management solution with multi-user authentication, comprehensive test management, and real-time analytics."
+      },
+      "dataScience": {
+        "title": "Data Science Exploration",
+        "description": "Currently exploring data science and machine learning concepts to expand technical capabilities."
+      }
+    },
+    "featuredProject": {
+      "title": "Featured Project",
+      "name": "Laboratory Management System",
+      "description": "A professional, secure & modern medical laboratory management solution built with HTML, CSS, JavaScript, Node.js, and SQLite. Features multi-user authentication, role-based access control, patient management, test catalog, order processing, results entry, financial management, and interactive analytics dashboard.",
+      "keyFeatures": "Key Features",
+      "technologies": "Technologies",
+      "viewDetails": "View Project Details"
+    },
+    "cta": {
+      "title": "Let's Build Something Together",
+      "description": "I'm always interested in collaborating on interesting projects and learning from new challenges. Whether you have a project in mind or just want to connect, I'd love to hear from you.",
+      "exploreProjects": "Explore My Projects",
+      "viewSkills": "View Technical Skills",
+      "contactMe": "Contact Me"
+    }
+  },
+  "projects": {
+    "hero": {
+      "title": "Building Ideas Into Real-World Solutions",
+      "description": "Explore my development projects, technical experiments, and practical solutions built through programming and continuous learning.",
+      "viewProjects": "View Projects"
+    },
+    "viewAll": "All Projects",
+    "web": "Web Development",
+    "desktop": "Desktop Applications",
+    "data": "Data Science",
+    "ml": "Machine Learning",
+    "other": "Other Projects",
+    "noProjects": "No projects found in this category.",
+    "comingSoon": "More projects coming soon!",
+    "featured": "Featured Project",
+    "keyFeatures": "Key Features",
+    "technologies": "Technologies",
+    "screenshots": "Project Screenshots",
+    "viewGithub": "View on GitHub",
+    "download": "Download",
+    "liveDemo": "Live Demo",
+    "viewDetails": "View Details",
+    "github": "GitHub",
+    "demo": "Demo",
+    "details": "Details",
+    "cta": {
+      "title": "Have an Idea for Your Next Project?",
+      "description": "Let's discuss how I can help turn your idea into a practical digital solution.",
+      "contact": "Contact Me"
+    },
+    "lms": {
+      "title": "Laboratory Management System",
+      "description": "A professional, secure & modern medical laboratory management solution with multi-user support, comprehensive test management, and real-time analytics.",
+      "features": {
+        "auth": "Multi-User Authentication with JWT",
+        "rbac": "Role-Based Access Control",
+        "patients": "Patient Management with search & filtering",
+        "catalog": "Test Catalog with pricing & categories",
+        "orders": "Order Processing with priority levels",
+        "results": "Results Entry with reference ranges",
+        "finance": "Financial Management & invoicing",
+        "employees": "Employee Administration",
+        "dashboard": "Interactive Dashboard & Analytics",
+        "backup": "Database Backup & Restore",
+        "2fa": "Two-Factor Authentication (2FA)",
+        "deployment": "Desktop & Web deployment"
+      }
+    }
+  },
+  "skills": {
+    "hero": {
+      "title": "Technologies I Use to Build Digital Solutions",
+      "description": "Explore the programming languages, frameworks, tools, and technical areas I have been learning and using in practical development.",
+      "viewSkills": "View Skills"
+    },
+    "status": {
+      "usedInProjects": "Used in projects",
+      "currentlyLearning": "Currently learning",
+      "areaOfInterest": "Area of interest"
+    },
+    "programming": {
+      "title": "Programming Languages",
+      "python": {
+        "name": "Python",
+        "description": "General-purpose programming and data science"
+      },
+      "java": {
+        "name": "Java",
+        "description": "Object-oriented programming"
+      },
+      "javascript": {
+        "name": "JavaScript",
+        "description": "Web development"
+      }
+    },
+    "web": {
+      "title": "Web Development Technologies",
+      "html": {
+        "name": "HTML",
+        "description": "Structure and content of web pages"
+      },
+      "css": {
+        "name": "CSS",
+        "description": "Styling and responsive web design"
+      },
+      "php": {
+        "name": "PHP",
+        "description": "Server-side web development"
+      },
+      "laravel": {
+        "name": "Laravel",
+        "description": "PHP framework for web applications"
+      },
+      "mysql": {
+        "name": "MySQL",
+        "description": "Database management"
+      }
+    },
+    "dataScience": {
+      "title": "Data Science",
+      "pythonData": {
+        "name": "Python for Data Science",
+        "description": "Data analysis with Python"
+      }
+    },
+    "experience": {
+      "title": "Practical Experience",
+      "project": "Laboratory Management System",
+      "description": "A professional, secure & modern medical laboratory management solution with multi-user authentication, comprehensive test management, and real-time analytics dashboard.",
+      "technologies": "Technologies Used",
+      "viewDetails": "View Project Details",
+      "tech1": "HTML5, CSS3, JavaScript - Interface",
+      "tech2": "Node.js, Express.js - Backend",
+      "tech3": "SQLite - Database Storage",
+      "tech4": "Electron - Desktop Application",
+      "tech5": "JWT - Authentication",
+      "tech6": "Socket.IO - Real-time Communication"
+    },
+    "learning": {
+      "title": "Learning & Growth",
+      "software": {
+        "title": "Software Development",
+        "description": "Building practical software solutions"
+      },
+      "web": {
+        "title": "Web Development",
+        "description": "Creating modern web applications"
+      },
+      "data": {
+        "title": "Data Science",
+        "description": "Exploring data analysis and insights"
+      },
+      "ml": {
+        "title": "Machine Learning",
+        "description": "Understanding AI and predictive models"
+      }
+    },
+    "cta": {
+      "title": "Let's Build Something Together",
+      "description": "Have a project idea or need a developer for a digital solution? Let's connect and discuss it.",
+      "contact": "Contact Me",
+      "explore": "Explore Projects"
+    }
+  },
+  "services": {
+    "title": "Services I Offer",
+    "subtitle": "Digital Solutions Designed to Bring Your Ideas to Life",
+    "description": "I help turn ideas into practical digital solutions through web development, software development, and database-focused applications.",
+    "discussProject": "Discuss Your Project",
+    "exploreWork": "Explore My Work",
+    "processTitle": "My Development Process",
+    "technologiesTitle": "Technologies Behind My Services",
+    "featuredWork": "Featured Work",
+    "whyWorkWithMe": "Why Work With Me",
+    "projectInquiry": "Project Inquiry",
+    "inquiryDescription": "Every project is unique. I'd be happy to discuss your requirements and provide an estimate based on the scope and complexity of your needs.",
+    "requestDiscussion": "Request a Project Discussion",
+    "faqTitle": "Frequently Asked Questions",
+    "haveProject": "Have a Project in Mind?",
+    "startProject": "Start a Project",
+    "exploreProjects": "Explore My Projects",
+    "technologies": {
+      "html": "HTML",
+      "css": "CSS",
+      "javascript": "JavaScript",
+      "electron": "Electron",
+      "sqlite": "SQLite",
+      "sql": "SQL",
+      "dataModeling": "Data Modeling",
+      "python": "Python",
+      "java": "Java",
+      "desktopApps": "Desktop Apps",
+      "react": "React",
+      "tailwind": "Tailwind",
+      "tkinter": "Tkinter",
+      "php": "PHP",
+      "laravel": "Laravel",
+      "pandas": "Pandas",
+      "numpy": "NumPy"
+    },
+    "featuredProject": {
+      "title": "Laboratory Management System",
+      "description": "A comprehensive desktop application that demonstrates practical application of multiple technologies in a real-world project.",
+      "featuresTitle": "Key Features Demonstrating My Capabilities",
+      "feature1": "Desktop application development",
+      "feature2": "Database-backed functionality",
+      "feature3": "User and role management",
+      "feature4": "Record management",
+      "feature5": "Reports and billing workflows",
+      "feature6": "Authentication and access control"
+    },
+    "service1": {
+      "title": "Website Development",
+      "description": "Building responsive, user-friendly websites with modern web technologies.",
+      "capabilities": ["Responsive website interfaces", "Frontend development", "Website layouts and components", "Website improvements and maintenance"],
+      "technologies": ["HTML", "CSS", "JavaScript", "PHP", "Laravel"]
+    },
+    "service2": {
+      "title": "Custom Software Development",
+      "description": "Developing practical software solutions designed around specific user requirements.",
+      "capabilities": ["Custom application development", "Desktop application interfaces", "Application functionality and workflows", "Software improvements and maintenance"],
+      "technologies": ["JavaScript", "Node.js", "Electron", "Python"]
+    },
+    "service3": {
+      "title": "Database Solutions",
+      "description": "Designing and implementing database-backed solutions for organizing and managing information.",
+      "capabilities": ["Database structure design", "Data storage and retrieval", "CRUD functionality", "Database integration"],
+      "technologies": ["SQLite"]
+    },
+    "service4": {
+      "title": "Data Analysis",
+      "description": "Working with datasets to clean, organize, explore, and understand information.",
+      "capabilities": ["Data cleaning", "Missing-value handling", "Exploratory data analysis", "Basic data visualization"],
+      "technologies": ["Python", "Pandas", "NumPy"],
+      "note": "Currently developing this area"
+    },
+    "service5": {
+      "title": "Machine Learning Exploration",
+      "description": "Exploring machine learning concepts and applying programming skills to practical learning projects.",
+      "capabilities": ["Understanding ML concepts", "Building learning projects", "Applying algorithms to problems"],
+      "technologies": ["Python"],
+      "note": "Area of active learning"
+    },
+    "service6": {
+      "title": "Technical Consultation and Project Planning",
+      "description": "Helping discuss software ideas, technical requirements, and possible implementation approaches.",
+      "capabilities": ["Project requirement discussion", "Technical approach planning", "Feature definition", "Implementation guidance"],
+      "technologies": [],
+      "note": "Collaboration and planning service"
+    },
+    "processSteps": {
+      "step1": { "title": "Discovery", "description": "Understand the idea and requirements" },
+      "step2": { "title": "Planning", "description": "Define the features and technical approach" },
+      "step3": { "title": "Design", "description": "Plan the interface and user experience" },
+      "step4": { "title": "Development", "description": "Implement the required functionality" },
+      "step5": { "title": "Testing", "description": "Check functionality and fix issues" },
+      "step6": { "title": "Delivery", "description": "Prepare and deliver the completed solution" }
+    },
+    "principles": {
+      "principle1": { "title": "Practical Solutions", "description": "Focus on building functional, useful solutions that address real needs" },
+      "principle2": { "title": "Functionality & Usability", "description": "Attention to creating interfaces that work well and are easy to use" },
+      "principle3": { "title": "Continuous Learning", "description": "Commitment to improving skills and staying current with technologies" },
+      "principle4": { "title": "Clear Communication", "description": "Interest in understanding project requirements and keeping communication open" },
+      "principle5": { "title": "Maintainable Code", "description": "Writing code that is organized, documented, and easy to understand" }
+    },
+    "faqs": {
+      "q1": { "question": "What types of websites can you develop?", "answer": "I can build responsive websites using HTML, CSS, JavaScript, and PHP with the Laravel framework. This includes frontend interfaces, website layouts, and basic web functionality. I focus on creating practical, user-friendly designs that work across different devices." },
+      "q2": { "question": "Can you build custom desktop applications?", "answer": "Yes, I have experience building desktop applications using HTML, CSS, JavaScript with Node.js and Electron. My Laboratory Management System project demonstrates this capability, featuring a professional medical laboratory management solution with multi-user authentication, comprehensive test management, financial tracking, and interactive analytics dashboard with both desktop and web deployment options." },
+      "q3": { "question": "Can we discuss a project before starting?", "answer": "Absolutely. I offer technical consultation and project planning services where we can discuss your idea, requirements, and possible implementation approaches. This helps ensure we have a clear understanding of the project before development begins." },
+      "q4": { "question": "How do I request a project estimate?", "answer": "To request a project estimate, please contact me through the contact page with details about your project. Include information about what you want to build, the main features you need, and any specific requirements. Once I understand the scope, we can discuss timelines and estimates." },
+      "q5": { "question": "What information should I provide about my project?", "answer": "The more information you can provide, the better. Include your project idea, main features, target users, any specific technologies you prefer, and your timeline. If you have examples of similar projects or design references, those are helpful too." }
+    }
+  },
+  "contact": {
+    "hero": {
+      "title": "Let's Start a Conversation",
+      "titleHighlight": "Conversation",
+      "description": "Have a project idea, a question, or an opportunity to collaborate? I'd be happy to hear from you. Let's discuss how we can turn your ideas into practical digital solutions."
+    },
+    "touch": {
+      "title": "Get in",
+      "titleHighlight": "Touch"
+    },
+    "email": "Email",
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "copyEmail": "Copy email",
+    "copied": "Copied!",
+    "form": {
+      "title": "Send a",
+      "titleHighlight": "Message",
+      "fullName": "Full Name",
+      "fullNameRequired": "Full name is required",
+      "fullNameMin": "Full name must be at least 2 characters",
+      "fullNameMax": "Full name must be less than 100 characters",
+      "email": "Email Address",
+      "emailRequired": "Email is required",
+      "emailInvalid": "Please enter a valid email address",
+      "subject": "Subject",
+      "subjectRequired": "Subject is required",
+      "subjectMin": "Subject must be at least 5 characters",
+      "subjectMax": "Subject must be less than 200 characters",
+      "projectType": "Project Type",
+      "selectProjectType": "Select a project type",
+      "budget": "Budget",
+      "budgetOptional": "(Optional)",
+      "message": "Message",
+      "messageRequired": "Message is required",
+      "messageMin": "Message must be at least 20 characters",
+      "messageMax": "Message must be less than 2000 characters",
+      "captcha": "What is",
+      "captchaError": "Incorrect answer. Please try again.",
+      "submit": "Send Message",
+      "sending": "Sending...",
+      "success": {
+        "title": "Message Sent Successfully!",
+        "description": "Thank you for reaching out. I'll get back to you as soon as possible.",
+        "sendAnother": "Send Another Message"
+      },
+      "error": "Failed to send message. Please try again."
+    },
+    "projectTypes": {
+      "website": "Website Development",
+      "software": "Custom Software Development",
+      "database": "Database Solutions",
+      "data": "Data Analysis",
+      "ml": "Machine Learning",
+      "collaboration": "Collaboration",
+      "inquiry": "General Inquiry",
+      "other": "Other"
+    },
+    "faq": {
+      "title": "Frequently Asked Questions",
+      "q1": {
+        "question": "How can I discuss a project with you?",
+        "answer": "You can reach out through the contact form on this page or email me directly at sayednezamuddinhashimi@gmail.com. I typically respond within 24-48 hours. Include details about your project idea, main features, and any specific requirements you have in mind."
+      },
+      "q2": {
+        "question": "What information should I include in my message?",
+        "answer": "The more details you provide, the better I can understand your needs. Include your project idea, main features you want, target users, preferred technologies (if any), and your timeline. If you have examples of similar projects or design references, those are helpful too."
+      },
+      "q3": {
+        "question": "Can I contact you about collaboration?",
+        "answer": "Absolutely! I am always interested in collaboration opportunities, especially in web development, software development, and data science projects. Feel free to reach out with your collaboration idea and we can discuss how we might work together."
+      },
+      "q4": {
+        "question": "Can I ask about a software development idea?",
+        "answer": "Yes, I am happy to discuss software development ideas and provide technical guidance. Whether you are in the early planning stages or have a specific concept in mind, I can help you think through the technical approach and implementation possibilities."
+      }
+    },
+    "social": {
+      "title": "Connect on",
+      "titleHighlight": "Social Platforms",
+      "description": "Follow my work and connect with me on professional platforms to stay updated on my projects and activities."
+    },
+    "certifications": {
+      "title": "Certifications &",
+      "titleHighlight": "Achievements",
+      "description": "Professional certifications and key achievements that showcase my expertise and dedication to continuous learning.",
+      "webDev": {
+        "title": "Web Development",
+        "description": "Expertise in HTML, CSS, JavaScript, PHP, and Laravel framework for building dynamic web applications."
+      },
+      "python": {
+        "title": "Python & Data Science",
+        "description": "Proficient in Python programming, Pandas for data analysis, and data science methodologies."
+      },
+      "ai": {
+        "title": "AI Certificate",
+        "description": "Certified in Artificial Intelligence through the Hour of Code competition with comprehensive knowledge of AI concepts and applications."
+      },
+      "lms": {
+        "title": "Learning Management System (LMS)",
+        "description": "Complete LMS project with user management, course tracking, and interactive learning features.",
+        "download": "Download from GitHub"
+      }
+    }
+  },
+  "common": {
+    "loading": "Loading...",
+    "readMore": "Read More",
+    "learnMore": "Learn More",
+    "viewAll": "View All",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "contactWhatsApp": "Contact me on WhatsApp",
+    "contactTelegram": "Contact me on Telegram"
+  }
+}

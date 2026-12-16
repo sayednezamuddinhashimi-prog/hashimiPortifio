@@ -1,10 +1,8 @@
 import { useState } from 'react'
-import { useTheme } from '../contexts/ThemeContext'
 import { Button, Card, SectionHeading } from '../components/UI'
-import { Moon, Sun, Github, Linkedin, Mail, ExternalLink } from 'lucide-react'
+import { Github, Linkedin, Mail, ExternalLink } from 'lucide-react'
 
 const DesignSystem = () => {
-  const { theme, toggleTheme } = useTheme()
   const [mounted, setMounted] = useState(false)
 
   useState(() => {
@@ -21,13 +19,6 @@ const DesignSystem = () => {
           <h1 className="text-xl font-display font-semibold gradient-text">
             Design System Preview
           </h1>
-          <button
-            onClick={toggleTheme}
-            className="p-2 rounded-lg text-text-secondary hover:text-accent-blue hover:bg-background-tertiary transition-colors"
-            aria-label="Toggle theme"
-          >
-            {theme === 'dark' ? <Sun size={24} /> : <Moon size={24} />}
-          </button>
         </div>
       </header>
 

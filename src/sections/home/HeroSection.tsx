@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
-import { ChevronDown, Github, ExternalLink, Mail, Linkedin, ArrowRight, ArrowUpRight, Download } from 'lucide-react'
+import { ChevronDown, Github, ExternalLink, Mail, Linkedin, ArrowRight, ArrowUpRight, Download, Video } from 'lucide-react'
 import ScrollProgress from '../../components/UI/ScrollProgress'
+import { useTranslation } from '../../contexts/LanguageContext'
 
 
 const HeroSection = () => {
+  const { t } = useTranslation()
   const [mounted, setMounted] = useState(false)
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false)
 
@@ -91,20 +93,20 @@ const HeroSection = () => {
             {/* Greeting */}
             <motion.div variants={itemVariants}>
               <p className="text-accent-blue font-medium text-sm tracking-[0.15em] uppercase mb-3">
-                Hello, I'm
+                {t('hero.greeting')}
               </p>
               <h1 className="text-4xl sm:text-5xl md:text-6xl font-display font-bold text-text-primary leading-tight mb-2">
-                Sayed Nezamuddin Hashimi
+                {t('hero.name')}
               </h1>
               <p className="text-lg md:text-xl text-text-secondary font-medium">
-                Programmer | Web Developer
+                {t('hero.title')}
               </p>
             </motion.div>
 
             {/* Main Headline */}
             <motion.div variants={itemVariants}>
               <h2 className="text-2xl sm:text-3xl md:text-4xl font-display font-semibold text-text-primary leading-tight">
-                Building Digital Experiences That Matter.
+                {t('hero.headline')}
               </h2>
             </motion.div>
 
@@ -113,7 +115,7 @@ const HeroSection = () => {
               variants={itemVariants}
               className="text-base md:text-lg text-text-secondary max-w-xl leading-relaxed"
             >
-              I'm a Computer Science student passionate about programming, web development, and creating practical software solutions.
+              {t('hero.description')}
             </motion.p>
 
             {/* CTA Actions */}
@@ -123,7 +125,7 @@ const HeroSection = () => {
                 href="/projects"
                 className="inline-flex items-center gap-2 px-6 py-3 bg-accent-blue text-white font-medium rounded-md hover:bg-accent-blue/90 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md"
               >
-                <span>Explore Projects</span>
+                <span>{t('hero.exploreProjects')}</span>
                 <ArrowRight size={18} className="group-hover:translate-x-0.5 transition-transform" />
               </a>
 
@@ -133,7 +135,7 @@ const HeroSection = () => {
                   href="/contact"
                   className="inline-flex items-center gap-2 text-text-secondary hover:text-accent-blue transition-colors duration-200"
                 >
-                  <span>Contact Me</span>
+                  <span>{t('hero.contactMe')}</span>
                   <ArrowUpRight size={16} className="hover:translate-x-0.5 hover:-translate-y-0.5 transition-transform" />
                 </a>
                 <span className="text-border-light">|</span>
@@ -144,7 +146,7 @@ const HeroSection = () => {
                   className="inline-flex items-center gap-2 text-text-secondary hover:text-accent-blue transition-colors duration-200"
                 >
                   <Download size={16} />
-                  <span>Download CV</span>
+                  <span>{t('hero.downloadCV')}</span>
                 </a>
               </div>
             </motion.div>
@@ -168,6 +170,15 @@ const HeroSection = () => {
                 aria-label="LinkedIn Profile"
               >
                 <Linkedin size={20} />
+              </a>
+              <a
+                href="https://www.tiktok.com/@www.blackhat317.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-text-secondary hover:text-accent-violet transition-colors"
+                aria-label="TikTok Profile"
+              >
+                <Video size={20} />
               </a>
               <a
                 href="https://www.kaggle.com/sayednezamuddin"
@@ -213,7 +224,7 @@ const HeroSection = () => {
                 <div className="relative w-full h-full rounded-full overflow-hidden border-4 border-white/20 shadow-2xl">
                   <img
                     src="/پرتره نئونی مرد با عینک آفتابی.png"
-                    alt="Sayed Nezamuddin Hashimi"
+                    alt={t('hero.name')}
                     className="w-full h-full object-cover object-top"
                     loading="eager"
                     fetchPriority="high"
@@ -231,7 +242,7 @@ const HeroSection = () => {
           transition={{ delay: 2, duration: 0.5 }}
           className="hidden md:flex absolute bottom-8 left-1/2 -translate-x-1/2 flex-col items-center gap-2 text-text-secondary"
         >
-          <span className="text-sm">Scroll to explore</span>
+          <span className="text-sm">{t('hero.scrollToExplore')}</span>
           <motion.div
             animate={{ y: [0, 10, 0] }}
             transition={{

@@ -5,8 +5,10 @@ import { ArrowRight, ExternalLink, Github, Database, Code2, Globe, Cpu, Brain, C
 import { Button } from '../components/UI'
 import TiltCard from '../components/UI/TiltCard'
 import ImageLightbox from '../components/UI/ImageLightbox'
+import { useTranslation } from '../contexts/LanguageContext'
 
 const Projects = () => {
+  const { t } = useTranslation()
   const [selectedCategory, setSelectedCategory] = useState('all')
   const [mounted, setMounted] = useState(false)
   const [lightboxOpen, setLightboxOpen] = useState(false)
@@ -18,34 +20,42 @@ const Projects = () => {
   }, [])
 
   const categories = [
-    { id: 'all', label: 'All Projects' },
-    { id: 'web', label: 'Web Development' },
-    { id: 'desktop', label: 'Desktop Applications' },
-    { id: 'data', label: 'Data Science' },
-    { id: 'ml', label: 'Machine Learning' },
-    { id: 'other', label: 'Other Projects' },
+    { id: 'all', label: t('projects.viewAll') },
+    { id: 'web', label: t('projects.web') },
+    { id: 'desktop', label: t('projects.desktop') },
+    { id: 'data', label: t('projects.data') },
+    { id: 'ml', label: t('projects.ml') },
+    { id: 'other', label: t('projects.other') },
   ]
 
   const projects = [
     {
       id: 'laboratory-management-system',
-      title: 'Laboratory Management System',
+      title: t('projects.lms.title'),
       category: 'desktop',
-      description: 'A professional, secure & modern medical laboratory management solution with multi-user support, comprehensive test management, and real-time analytics.',
-      technologies: ['HTML5', 'CSS3', 'JavaScript', 'Node.js', 'Express.js', 'SQLite', 'Electron', 'JWT', 'Socket.IO'],
+      description: t('projects.lms.description'),
+      technologies: [
+        t('technologies.html'),
+        t('technologies.css'),
+        t('technologies.javascript'),
+        t('technologies.sqlite'),
+        t('technologies.electron'),
+        t('technologies.jwt'),
+        t('technologies.socketio')
+      ],
       features: [
-        'Multi-User Authentication with JWT',
-        'Role-Based Access Control',
-        'Patient Management with search & filtering',
-        'Test Catalog with pricing & categories',
-        'Order Processing with priority levels',
-        'Results Entry with reference ranges',
-        'Financial Management & invoicing',
-        'Employee Administration',
-        'Interactive Dashboard & Analytics',
-        'Database Backup & Restore',
-        'Two-Factor Authentication (2FA)',
-        'Desktop & Web deployment',
+        t('projects.lms.features.auth'),
+        t('projects.lms.features.rbac'),
+        t('projects.lms.features.patients'),
+        t('projects.lms.features.catalog'),
+        t('projects.lms.features.orders'),
+        t('projects.lms.features.results'),
+        t('projects.lms.features.finance'),
+        t('projects.lms.features.employees'),
+        t('projects.lms.features.dashboard'),
+        t('projects.lms.features.backup'),
+        t('projects.lms.features.2fa'),
+        t('projects.lms.features.deployment'),
       ],
       icon: Database,
       featured: true,
@@ -116,11 +126,11 @@ const Projects = () => {
             className="max-w-6xl mx-auto text-center"
           >
             <motion.h1 variants={itemVariants} className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-text-primary mb-6">
-              Building Ideas Into <span className="gradient-text">Real-World Solutions</span>
+              {t('projects.hero.title')}
             </motion.h1>
             
             <motion.p variants={itemVariants} className="text-lg md:text-xl text-text-secondary max-w-3xl mx-auto mb-8 leading-relaxed">
-              Explore my development projects, technical experiments, and practical solutions built through programming and continuous learning.
+              {t('projects.hero.description')}
             </motion.p>
 
             <motion.div variants={itemVariants}>
@@ -128,7 +138,7 @@ const Projects = () => {
                 onClick={() => document.getElementById('projects-collection')?.scrollIntoView({ behavior: 'smooth' })}
                 className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-accent-blue/20 to-accent-violet/20 text-accent-blue rounded-full border border-accent-blue/30 hover:bg-accent-blue/30 transition-all duration-300"
               >
-                <span>View Projects</span>
+                <span>{t('projects.hero.viewProjects')}</span>
                 <ArrowRight size={20} />
               </button>
             </motion.div>
@@ -177,8 +187,8 @@ const Projects = () => {
                 animate={{ opacity: 1, y: 0 }}
                 className="text-center py-20"
               >
-                <p className="text-xl text-text-secondary">No projects found in this category.</p>
-                <p className="text-sm text-text-muted mt-2">More projects coming soon!</p>
+                <p className="text-xl text-text-secondary">{t('projects.noProjects')}</p>
+                <p className="text-sm text-text-muted mt-2">{t('projects.comingSoon')}</p>
               </motion.div>
             ) : (
               <motion.div
@@ -215,14 +225,14 @@ const Projects = () => {
                                 {/* Featured Badge */}
                                 <div className="absolute top-4 left-4">
                                   <span className="px-4 py-2 bg-accent-blue text-white text-sm font-semibold rounded-full shadow-lg">
-                                    Featured Project
+                                    {t('projects.featured')}
                                   </span>
                                 </div>
 
                                 {/* Category Badge */}
                                 <div className="absolute top-4 right-4">
                                   <span className="px-3 py-1 bg-background-tertiary/90 backdrop-blur-sm text-text-secondary text-xs rounded-full border border-border-light">
-                                    Desktop Application
+                                    {t('projects.desktop')}
                                   </span>
                                 </div>
                               </div>
@@ -239,7 +249,7 @@ const Projects = () => {
 
                                 {/* Features */}
                                 <div className="mb-8">
-                                  <h3 className="text-lg font-semibold text-text-primary mb-4">Key Features</h3>
+                                  <h3 className="text-lg font-semibold text-text-primary mb-4">{t('projects.keyFeatures')}</h3>
                                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
                                     {project.features.map((feature) => (
                                       <div key={feature} className="flex items-center gap-2 text-sm text-text-secondary">
@@ -252,12 +262,12 @@ const Projects = () => {
 
                                 {/* Technologies */}
                                 <div className="mb-8">
-                                  <h3 className="text-lg font-semibold text-text-primary mb-4">Technologies</h3>
+                                  <h3 className="text-lg font-semibold text-text-primary mb-4">{t('projects.technologies')}</h3>
                                   <div className="flex flex-wrap gap-2">
                                     {project.technologies.map((tech) => (
                                       <span
                                         key={tech}
-                                        className="px-4 py-2 bg-gradient-to-r from-accent-blue/20 to-accent-violet/20 text-accent-blue text-sm rounded-full border border-accent-blue/30"
+                                        className="px-4 py-2 bg-gradient-to-r from-accent-blue/20 to-accent-violet/20 text-accent-blue text-sm rounded-full border border-accent-blue/30 truncate"
                                       >
                                         {tech}
                                       </span>
@@ -268,7 +278,7 @@ const Projects = () => {
                                 {/* Screenshot Gallery */}
                                 {project.screenshots && project.screenshots.length > 0 && (
                                   <div className="mb-8">
-                                    <h3 className="text-lg font-semibold text-text-primary mb-4">Project Screenshots</h3>
+                                    <h3 className="text-lg font-semibold text-text-primary mb-4">{t('projects.screenshots')}</h3>
                                     <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
                                       {project.screenshots.map((screenshot, index) => (
                                         <button
@@ -324,7 +334,7 @@ const Projects = () => {
                                       className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-background-tertiary text-text-primary rounded-lg border border-border-light hover:border-accent-blue/50 transition-all duration-300"
                                     >
                                       <Github size={20} />
-                                      <span>View on GitHub</span>
+                                      <span>{t('projects.viewGithub')}</span>
                                     </a>
                                   )}
                                   {project.download && (
@@ -335,7 +345,7 @@ const Projects = () => {
                                       className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-accent-violet to-accent-blue text-white rounded-lg hover:shadow-lg hover:shadow-accent-blue/25 transition-all duration-300"
                                     >
                                       <Github size={20} />
-                                      <span>Download</span>
+                                      <span>{t('projects.download')}</span>
                                     </a>
                                   )}
                                   {project.demo && (
@@ -346,14 +356,14 @@ const Projects = () => {
                                       className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-background-tertiary text-text-primary rounded-lg border border-border-light hover:border-accent-blue/50 transition-all duration-300"
                                     >
                                       <ExternalLink size={20} />
-                                      <span>Live Demo</span>
+                                      <span>{t('projects.liveDemo')}</span>
                                     </a>
                                   )}
                                   <Link
                                     to={`/projects/${project.id}`}
                                     className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-accent-blue to-accent-violet text-white rounded-lg hover:shadow-lg hover:shadow-accent-blue/25 transition-all duration-300"
                                   >
-                                    <span>View Details</span>
+                                    <span>{t('projects.viewDetails')}</span>
                                     <ArrowRight size={20} />
                                   </Link>
                                 </div>
@@ -393,7 +403,7 @@ const Projects = () => {
                                     {project.technologies.slice(0, 4).map((tech) => (
                                       <span
                                         key={tech}
-                                        className="px-3 py-1 bg-background-tertiary text-text-secondary text-xs rounded-full border border-border-light"
+                                        className="px-3 py-1 bg-background-tertiary text-text-secondary text-xs rounded-full border border-border-light truncate"
                                       >
                                         {tech}
                                       </span>
@@ -415,7 +425,7 @@ const Projects = () => {
                                         className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-background-tertiary text-text-primary rounded-lg border border-border-light hover:border-accent-blue/50 transition-all duration-300 text-sm"
                                       >
                                         <Github size={16} />
-                                        <span>GitHub</span>
+                                        <span>{t('projects.github')}</span>
                                       </a>
                                     )}
                                     {project.download && (
@@ -426,7 +436,7 @@ const Projects = () => {
                                         className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-gradient-to-r from-accent-violet to-accent-blue text-white rounded-lg hover:shadow-lg hover:shadow-accent-blue/25 transition-all duration-300 text-sm"
                                       >
                                         <Github size={16} />
-                                        <span>Download</span>
+                                        <span>{t('projects.download')}</span>
                                       </a>
                                     )}
                                     {project.demo && (
@@ -437,14 +447,14 @@ const Projects = () => {
                                         className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-background-tertiary text-text-primary rounded-lg border border-border-light hover:border-accent-blue/50 transition-all duration-300 text-sm"
                                       >
                                         <ExternalLink size={16} />
-                                        <span>Demo</span>
+                                        <span>{t('projects.demo')}</span>
                                       </a>
                                     )}
                                     <Link
                                       to={`/projects/${project.id}`}
                                       className="inline-flex items-center justify-center gap-2 px-4 py-2 bg-gradient-to-r from-accent-blue to-accent-violet text-white rounded-lg hover:shadow-lg hover:shadow-accent-blue/25 transition-all duration-300 text-sm"
                                     >
-                                      <span>Details</span>
+                                      <span>{t('projects.details')}</span>
                                       <ArrowRight size={16} />
                                     </Link>
                                   </div>
@@ -473,17 +483,17 @@ const Projects = () => {
             className="max-w-4xl mx-auto text-center"
           >
             <motion.h2 variants={itemVariants} className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-text-primary mb-6">
-              Have an Idea for Your <span className="gradient-text">Next Project</span>?
+              {t('projects.cta.title')}
             </motion.h2>
             
             <motion.p variants={itemVariants} className="text-lg text-text-secondary mb-8 max-w-2xl mx-auto">
-              Let's discuss how I can help turn your idea into a practical digital solution.
+              {t('projects.cta.description')}
             </motion.p>
 
             <motion.div variants={itemVariants}>
               <Link to="/contact">
                 <Button variant="primary" size="lg" className="group">
-                  Contact Me
+                  {t('projects.cta.contact')}
                   <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={20} />
                 </Button>
               </Link>

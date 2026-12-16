@@ -2,8 +2,10 @@ import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { ArrowRight, Globe, Database, Layout, Code, Briefcase, Monitor } from 'lucide-react'
 import useScrollReveal from '../../hooks/useScrollReveal'
+import { useTranslation } from '../../contexts/LanguageContext'
 
 const ServicesPreview = () => {
+  const { t } = useTranslation()
   const { ref, isInView } = useScrollReveal()
 
   const containerVariants = {
@@ -31,39 +33,62 @@ const ServicesPreview = () => {
   const services = [
     {
       icon: Globe,
-      title: 'Website Development',
-      description: 'Creating modern, responsive websites that represent your brand and engage your audience.',
-      technologies: ['HTML', 'CSS', 'JavaScript'],
+      title: t('home.services.service1.title'),
+      description: t('home.services.service1.description'),
+      technologies: [
+        t('services.technologies.html'),
+        t('services.technologies.css'),
+        t('services.technologies.javascript')
+      ],
     },
     {
       icon: Code,
-      title: 'Web Application Development',
-      description: 'Building dynamic web applications with interactive features and robust functionality.',
-      technologies: ['React', 'PHP', 'Laravel'],
+      title: t('home.services.service2.title'),
+      description: t('home.services.service2.description'),
+      technologies: [
+        t('services.technologies.javascript'),
+        t('services.technologies.electron')
+      ],
     },
     {
       icon: Database,
-      title: 'Database Design and Management',
-      description: 'Designing efficient database structures and managing data for optimal performance.',
-      technologies: ['SQL', 'SQLite', 'Data Modeling'],
+      title: t('home.services.service3.title'),
+      description: t('home.services.service3.description'),
+      technologies: [
+        t('services.technologies.sqlite'),
+        t('services.technologies.sql'),
+        t('services.technologies.dataModeling')
+      ],
     },
     {
       icon: Briefcase,
-      title: 'Custom Software Solutions',
-      description: 'Developing tailored software solutions to meet specific business requirements.',
-      technologies: ['Python', 'Java', 'Desktop Apps'],
+      title: t('home.services.service4.title'),
+      description: t('home.services.service4.description'),
+      technologies: [
+        t('services.technologies.python'),
+        t('services.technologies.java'),
+        t('services.technologies.desktopApps')
+      ],
     },
     {
       icon: Layout,
-      title: 'Responsive Frontend Development',
-      description: 'Creating user-friendly interfaces that work seamlessly across all devices.',
-      technologies: ['React', 'CSS', 'Tailwind'],
+      title: t('home.services.service5.title'),
+      description: t('home.services.service5.description'),
+      technologies: [
+        t('services.technologies.react'),
+        t('services.technologies.css'),
+        t('services.technologies.tailwind')
+      ],
     },
     {
       icon: Monitor,
-      title: 'Business Management Systems',
-      description: 'Building comprehensive systems for managing business operations and workflows.',
-      technologies: ['Python', 'Tkinter', 'SQLite'],
+      title: t('home.services.service6.title'),
+      description: t('home.services.service6.description'),
+      technologies: [
+        t('services.technologies.python'),
+        t('services.technologies.tkinter'),
+        t('services.technologies.sqlite')
+      ],
     },
   ]
 
@@ -85,10 +110,10 @@ const ServicesPreview = () => {
           {/* Section Header */}
           <motion.div variants={itemVariants} className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-text-primary mb-4">
-              My <span className="gradient-text">Services</span>
+              {t('home.services.title')}
             </h2>
             <p className="text-lg text-text-secondary max-w-2xl mx-auto">
-              Solutions I can help you build to bring your ideas to life
+              {t('home.services.subtitle')}
             </p>
             <div className="w-24 h-1 bg-gradient-to-r from-accent-blue to-accent-violet mx-auto rounded-full mt-4" />
           </motion.div>
@@ -132,7 +157,7 @@ const ServicesPreview = () => {
           <motion.div variants={itemVariants} className="text-center">
             <Link to="/contact">
               <button className="inline-flex items-center gap-2 px-6 py-3 bg-accent-blue text-white font-medium rounded-md hover:bg-accent-blue/90 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
-                <span>Discuss Your Project</span>
+                <span>{t('home.services.discussProject')}</span>
                 <ArrowRight size={18} className="hover:translate-x-0.5 transition-transform" />
               </button>
             </Link>

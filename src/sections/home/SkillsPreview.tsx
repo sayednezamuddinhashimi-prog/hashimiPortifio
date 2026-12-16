@@ -1,9 +1,11 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Code2, Globe, Brain, Network } from 'lucide-react'
+import { ArrowRight, Code2, Globe, Brain, Database } from 'lucide-react'
 import useScrollReveal from '../../hooks/useScrollReveal'
+import { useTranslation } from '../../contexts/LanguageContext'
 
 const SkillsPreview = () => {
+  const { t } = useTranslation()
   const { ref, isInView } = useScrollReveal()
 
   const containerVariants = {
@@ -30,36 +32,51 @@ const SkillsPreview = () => {
 
   const skillCategories = [
     {
-      title: 'Programming',
+      title: t('home.skills.programming.title'),
       icon: Code2,
       color: 'from-accent-blue/20 to-accent-blue/30',
       borderColor: 'border-accent-blue/30',
       textColor: 'text-accent-blue',
-      skills: ['Python', 'Java', 'JavaScript'],
+      skills: [
+        t('home.skills.programming.python'),
+        t('home.skills.programming.java'),
+        t('home.skills.programming.javascript')
+      ],
     },
     {
-      title: 'Web Development',
+      title: t('home.skills.webDevelopment.title'),
       icon: Globe,
       color: 'from-accent-violet/20 to-accent-violet/30',
       borderColor: 'border-accent-violet/30',
       textColor: 'text-accent-violet',
-      skills: ['HTML', 'CSS', 'PHP', 'Laravel'],
+      skills: [
+        t('home.skills.webDevelopment.html'),
+        t('home.skills.webDevelopment.css'),
+        t('home.skills.webDevelopment.php'),
+        t('home.skills.webDevelopment.laravel')
+      ],
     },
     {
-      title: 'Data Science',
+      title: t('home.skills.dataScience.title'),
       icon: Brain,
       color: 'from-accent-cyan/20 to-accent-cyan/30',
       borderColor: 'border-accent-cyan/30',
       textColor: 'text-accent-cyan',
-      skills: ['Machine Learning', 'Data Analysis'],
+      skills: [
+        'Machine Learning',
+        'Data Analysis'
+      ],
     },
     {
-      title: 'Networking',
-      icon: Network,
+      title: t('home.skills.database.title'),
+      icon: Database,
       color: 'from-accent-blue/20 to-accent-violet/20',
       borderColor: 'border-accent-blue/30',
       textColor: 'text-accent-blue',
-      skills: ['Network Architecture', 'System Design'],
+      skills: [
+        t('home.skills.database.mysql'),
+        t('home.skills.database.sqlite')
+      ],
     },
   ]
 
@@ -81,10 +98,10 @@ const SkillsPreview = () => {
           {/* Section Header */}
           <motion.div variants={itemVariants} className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-text-primary mb-4">
-              Skills & <span className="gradient-text">Technologies</span>
+              {t('home.skills.title')}
             </h2>
             <p className="text-lg text-text-secondary max-w-2xl mx-auto">
-              Technologies and tools I work with to bring ideas to life
+              {t('home.skills.subtitle')}
             </p>
             <div className="w-24 h-1 bg-gradient-to-r from-accent-blue to-accent-violet mx-auto rounded-full mt-4" />
           </motion.div>
@@ -126,7 +143,7 @@ const SkillsPreview = () => {
           <motion.div variants={itemVariants} className="text-center">
             <Link to="/skills">
               <button className="inline-flex items-center gap-2 px-6 py-3 bg-accent-blue text-white font-medium rounded-md hover:bg-accent-blue/90 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
-                <span>Explore All Skills</span>
+                <span>{t('home.skills.exploreAll')}</span>
                 <ArrowRight size={18} className="hover:translate-x-0.5 transition-transform" />
               </button>
             </Link>

@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router-dom'
 import Navbar from '../components/Navigation/Navbar'
 import Footer from '../components/Layout/Footer'
+import FloatingContact from '../components/FloatingContact'
 
 const Layout = () => {
   return (
@@ -10,6 +11,7 @@ const Layout = () => {
         <Outlet />
       </main>
       <Footer />
+      <FloatingContact />
     </div>
   )
 }

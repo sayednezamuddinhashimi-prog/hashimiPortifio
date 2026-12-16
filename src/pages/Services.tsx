@@ -4,8 +4,10 @@ import { Link } from 'react-router-dom'
 import { ArrowRight, ChevronDown, ChevronUp, Globe, Code2, Database, Brain, MessageSquare, CheckCircle, Layout, Server, FileCode, Braces, Layers, Workflow, Cpu } from 'lucide-react'
 import { Button } from '../components/UI'
 import TiltCard from '../components/UI/TiltCard'
+import { useTranslation } from '../contexts/LanguageContext'
 
 const Services = () => {
+  const { t } = useTranslation()
   const [mounted, setMounted] = useState(false)
   const [openFaq, setOpenFaq] = useState<number | null>(null)
 
@@ -38,58 +40,104 @@ const Services = () => {
   const services = [
     {
       icon: Globe,
-      title: 'Website Development',
-      description: 'Building responsive, user-friendly websites with modern web technologies.',
-      capabilities: ['Responsive website interfaces', 'Frontend development', 'Website layouts and components', 'Website improvements and maintenance'],
-      technologies: ['HTML', 'CSS', 'JavaScript', 'PHP', 'Laravel'],
+      title: t('services.service1.title'),
+      description: t('services.service1.description'),
+      capabilities: [
+        t('services.service1.capabilities.0'),
+        t('services.service1.capabilities.1'),
+        t('services.service1.capabilities.2'),
+        t('services.service1.capabilities.3')
+      ],
+      technologies: [
+        t('services.technologies.html'),
+        t('services.technologies.css'),
+        t('services.technologies.javascript'),
+        t('services.technologies.php'),
+        t('services.technologies.laravel')
+      ],
     },
     {
       icon: Code2,
-      title: 'Custom Software Development',
-      description: 'Developing practical software solutions designed around specific user requirements.',
-      capabilities: ['Custom application development', 'Desktop application interfaces', 'Application functionality and workflows', 'Software improvements and maintenance'],
-      technologies: ['JavaScript', 'Node.js', 'Electron', 'Python'],
+      title: t('services.service2.title'),
+      description: t('services.service2.description'),
+      capabilities: [
+        t('services.service2.capabilities.0'),
+        t('services.service2.capabilities.1'),
+        t('services.service2.capabilities.2'),
+        t('services.service2.capabilities.3')
+      ],
+      technologies: [
+        t('services.technologies.javascript'),
+        t('services.technologies.python')
+      ],
     },
     {
       icon: Database,
-      title: 'Database Solutions',
-      description: 'Designing and implementing database-backed solutions for organizing and managing information.',
-      capabilities: ['Database structure design', 'Data storage and retrieval', 'CRUD functionality', 'Database integration'],
-      technologies: ['SQLite'],
+      title: t('services.service3.title'),
+      description: t('services.service3.description'),
+      capabilities: [
+        t('services.service3.capabilities.0'),
+        t('services.service3.capabilities.1'),
+        t('services.service3.capabilities.2'),
+        t('services.service3.capabilities.3')
+      ],
+      technologies: [t('services.technologies.sqlite')],
     },
     {
       icon: Brain,
-      title: 'Data Analysis',
-      description: 'Working with datasets to clean, organize, explore, and understand information.',
-      capabilities: ['Data cleaning', 'Missing-value handling', 'Exploratory data analysis', 'Basic data visualization'],
-      technologies: ['Python', 'Pandas', 'NumPy'],
-      note: 'Currently developing this area',
+      title: t('services.service4.title'),
+      description: t('services.service4.description'),
+      capabilities: [
+        t('services.service4.capabilities.0'),
+        t('services.service4.capabilities.1'),
+        t('services.service4.capabilities.2'),
+        t('services.service4.capabilities.3')
+      ],
+      technologies: [
+        t('services.technologies.python'),
+        t('services.technologies.pandas'),
+        t('services.technologies.numpy')
+      ],
+      note: t('services.service4.note'),
     },
     {
       icon: Cpu,
-      title: 'Machine Learning Exploration',
-      description: 'Exploring machine learning concepts and applying programming skills to practical learning projects.',
-      capabilities: ['Understanding ML concepts', 'Building learning projects', 'Applying algorithms to problems'],
-      technologies: ['Python'],
-      note: 'Area of active learning',
+      title: t('services.service5.title'),
+      description: t('services.service5.description'),
+      capabilities: [
+        t('services.service5.capabilities.0'),
+        t('services.service5.capabilities.1'),
+        t('services.service5.capabilities.2')
+      ],
+      technologies: [t('services.technologies.python')],
+      note: t('services.service5.note'),
     },
     {
       icon: MessageSquare,
-      title: 'Technical Consultation and Project Planning',
-      description: 'Helping discuss software ideas, technical requirements, and possible implementation approaches.',
-      capabilities: ['Project requirement discussion', 'Technical approach planning', 'Feature definition', 'Implementation guidance'],
-      technologies: [],
-      note: 'Collaboration and planning service',
+      title: t('services.service6.title'),
+      description: t('services.service6.description'),
+      capabilities: [
+        t('services.service6.capabilities.0'),
+        t('services.service6.capabilities.1'),
+        t('services.service6.capabilities.2'),
+        t('services.service6.capabilities.3')
+      ],
+      technologies: [
+        t('services.technologies.python'),
+        t('services.technologies.tkinter'),
+        t('services.technologies.sqlite')
+      ],
+      note: t('services.service6.note'),
     },
   ]
 
   const processSteps = [
-    { number: '01', title: 'Discovery', description: 'Understand the idea and requirements' },
-    { number: '02', title: 'Planning', description: 'Define the features and technical approach' },
-    { number: '03', title: 'Design', description: 'Plan the interface and user experience' },
-    { number: '04', title: 'Development', description: 'Implement the required functionality' },
-    { number: '05', title: 'Testing', description: 'Check functionality and fix issues' },
-    { number: '06', title: 'Delivery', description: 'Prepare and deliver the completed solution' },
+    { number: '01', title: t('services.processSteps.step1.title'), description: t('services.processSteps.step1.description') },
+    { number: '02', title: t('services.processSteps.step2.title'), description: t('services.processSteps.step2.description') },
+    { number: '03', title: t('services.processSteps.step3.title'), description: t('services.processSteps.step3.description') },
+    { number: '04', title: t('services.processSteps.step4.title'), description: t('services.processSteps.step4.description') },
+    { number: '05', title: t('services.processSteps.step5.title'), description: t('services.processSteps.step5.description') },
+    { number: '06', title: t('services.processSteps.step6.title'), description: t('services.processSteps.step6.description') },
   ]
 
   const technologies = [
@@ -100,39 +148,37 @@ const Services = () => {
     { name: 'CSS', icon: Layers },
     { name: 'PHP', icon: FileCode },
     { name: 'Laravel', icon: Workflow },
-    { name: 'Node.js', icon: Server },
     { name: 'SQLite', icon: Database },
-    { name: 'Electron', icon: Cpu },
   ]
 
   const principles = [
-    { icon: CheckCircle, title: 'Practical Solutions', description: 'Focus on building functional, useful solutions that address real needs' },
-    { icon: Layout, title: 'Functionality & Usability', description: 'Attention to creating interfaces that work well and are easy to use' },
-    { icon: Brain, title: 'Continuous Learning', description: 'Commitment to improving skills and staying current with technologies' },
-    { icon: MessageSquare, title: 'Clear Communication', description: 'Interest in understanding project requirements and keeping communication open' },
-    { icon: Code2, title: 'Maintainable Code', description: 'Writing code that is organized, documented, and easy to understand' },
+    { icon: CheckCircle, title: t('services.principles.principle1.title'), description: t('services.principles.principle1.description') },
+    { icon: Layout, title: t('services.principles.principle2.title'), description: t('services.principles.principle2.description') },
+    { icon: Brain, title: t('services.principles.principle3.title'), description: t('services.principles.principle3.description') },
+    { icon: MessageSquare, title: t('services.principles.principle4.title'), description: t('services.principles.principle4.description') },
+    { icon: Code2, title: t('services.principles.principle5.title'), description: t('services.principles.principle5.description') },
   ]
 
   const faqs = [
     {
-      question: 'What types of websites can you develop?',
-      answer: 'I can build responsive websites using HTML, CSS, JavaScript, and PHP with the Laravel framework. This includes frontend interfaces, website layouts, and basic web functionality. I focus on creating practical, user-friendly designs that work across different devices.',
+      question: t('services.faqs.q1.question'),
+      answer: t('services.faqs.q1.answer'),
     },
     {
-      question: 'Can you build custom desktop applications?',
-      answer: 'Yes, I have experience building desktop applications using HTML, CSS, JavaScript with Node.js and Electron. My Laboratory Management System project demonstrates this capability, featuring a professional medical laboratory management solution with multi-user authentication, comprehensive test management, financial tracking, and interactive analytics dashboard with both desktop and web deployment options.',
+      question: t('services.faqs.q2.question'),
+      answer: t('services.faqs.q2.answer'),
     },
     {
-      question: 'Can we discuss a project before starting?',
-      answer: 'Absolutely. I offer technical consultation and project planning services where we can discuss your idea, requirements, and possible implementation approaches. This helps ensure we have a clear understanding of the project before development begins.',
+      question: t('services.faqs.q3.question'),
+      answer: t('services.faqs.q3.answer'),
     },
     {
-      question: 'How do I request a project estimate?',
-      answer: 'To request a project estimate, please contact me through the contact page with details about your project. Include information about what you want to build, the main features you need, and any specific requirements. Once I understand the scope, we can discuss timelines and estimates.',
+      question: t('services.faqs.q4.question'),
+      answer: t('services.faqs.q4.answer'),
     },
     {
-      question: 'What information should I provide about my project?',
-      answer: 'The more information you can provide, the better. Include your project idea, main features, target users, any specific technologies you prefer, and your timeline. If you have examples of similar projects or design references, those are helpful too.',
+      question: t('services.faqs.q5.question'),
+      answer: t('services.faqs.q5.answer'),
     },
   ]
 
@@ -157,23 +203,23 @@ const Services = () => {
             className="max-w-6xl mx-auto text-center"
           >
             <motion.h1 variants={itemVariants} className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-text-primary mb-6">
-              Digital Solutions Designed to Bring Your <span className="gradient-text">Ideas to Life</span>
+              {t('services.subtitle')}
             </motion.h1>
-            
+
             <motion.p variants={itemVariants} className="text-lg md:text-xl text-text-secondary max-w-3xl mx-auto mb-8 leading-relaxed">
-              I help turn ideas into practical digital solutions through web development, software development, and database-focused applications.
+              {t('services.description')}
             </motion.p>
 
             <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link to="/contact">
                 <Button variant="primary" size="lg" className="group">
-                  Discuss Your Project
+                  {t('services.discussProject')}
                   <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={20} />
                 </Button>
               </Link>
               <Link to="/projects">
                 <Button variant="secondary" size="lg" className="group">
-                  Explore My Work
+                  {t('services.exploreWork')}
                   <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={20} />
                 </Button>
               </Link>
@@ -193,7 +239,7 @@ const Services = () => {
             className="max-w-6xl mx-auto"
           >
             <motion.h2 variants={itemVariants} className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-text-primary mb-12 text-center">
-              Services I <span className="gradient-text">Offer</span>
+              {t('services.title')}
             </motion.h2>
             
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -241,7 +287,7 @@ const Services = () => {
                               {service.technologies.map((tech) => (
                                 <span
                                   key={tech}
-                                  className="px-3 py-1 bg-background-tertiary text-text-secondary text-xs rounded-full border border-border-light"
+                                  className="px-3 py-1 bg-background-tertiary text-text-secondary text-xs rounded-full border border-border-light truncate"
                                 >
                                   {tech}
                                 </span>
@@ -270,7 +316,7 @@ const Services = () => {
             className="max-w-6xl mx-auto"
           >
             <motion.h2 variants={itemVariants} className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-text-primary mb-12 text-center">
-              My Development <span className="gradient-text">Process</span>
+              {t('services.processTitle')}
             </motion.h2>
             
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -308,10 +354,10 @@ const Services = () => {
             className="max-w-6xl mx-auto"
           >
             <motion.h2 variants={itemVariants} className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-text-primary mb-12 text-center">
-              Technologies Behind My <span className="gradient-text">Services</span>
+              {t('services.technologiesTitle')}
             </motion.h2>
             
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-4xl mx-auto">
               {technologies.map((tech, index) => {
                 const Icon = tech.icon
                 return (
@@ -346,48 +392,48 @@ const Services = () => {
             className="max-w-4xl mx-auto"
           >
             <motion.h2 variants={itemVariants} className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-text-primary mb-12 text-center">
-              Featured <span className="gradient-text">Work</span>
+              {t('services.featuredWork')}
             </motion.h2>
             
             <motion.div variants={itemVariants} className="glass-card p-8 md:p-12 rounded-2xl border border-border-light">
-              <h3 className="text-2xl font-semibold text-text-primary mb-4">Laboratory Management System</h3>
+              <h3 className="text-2xl font-semibold text-text-primary mb-4">{t('services.featuredProject.title')}</h3>
               <p className="text-base text-text-secondary mb-6 leading-relaxed">
-                A comprehensive desktop application that demonstrates practical application of multiple technologies in a real-world project.
+                {t('services.featuredProject.description')}
               </p>
               
               <div className="mb-6">
-                <h4 className="text-sm font-semibold text-text-primary mb-3">Key Features Demonstrating My Capabilities</h4>
+                <h4 className="text-sm font-semibold text-text-primary mb-3">{t('services.featuredProject.featuresTitle')}</h4>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <div className="flex items-center gap-2 text-sm text-text-secondary">
                     <CheckCircle className="text-accent-blue" size={16} />
-                    <span>Desktop application development</span>
+                    <span>{t('services.featuredProject.feature1')}</span>
                   </div>
                   <div className="flex items-center gap-2 text-sm text-text-secondary">
                     <CheckCircle className="text-accent-blue" size={16} />
-                    <span>Database-backed functionality</span>
+                    <span>{t('services.featuredProject.feature2')}</span>
                   </div>
                   <div className="flex items-center gap-2 text-sm text-text-secondary">
                     <CheckCircle className="text-accent-blue" size={16} />
-                    <span>User and role management</span>
+                    <span>{t('services.featuredProject.feature3')}</span>
                   </div>
                   <div className="flex items-center gap-2 text-sm text-text-secondary">
                     <CheckCircle className="text-accent-blue" size={16} />
-                    <span>Record management</span>
+                    <span>{t('services.featuredProject.feature4')}</span>
                   </div>
                   <div className="flex items-center gap-2 text-sm text-text-secondary">
                     <CheckCircle className="text-accent-blue" size={16} />
-                    <span>Reports and billing workflows</span>
+                    <span>{t('services.featuredProject.feature5')}</span>
                   </div>
                   <div className="flex items-center gap-2 text-sm text-text-secondary">
                     <CheckCircle className="text-accent-blue" size={16} />
-                    <span>Authentication and access control</span>
+                    <span>{t('services.featuredProject.feature6')}</span>
                   </div>
                 </div>
               </div>
 
               <Link to="/projects">
                 <Button variant="primary" size="lg" className="group">
-                  View Project Details
+                  {t('about.featuredProject.viewDetails')}
                   <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={20} />
                 </Button>
               </Link>
@@ -407,7 +453,7 @@ const Services = () => {
             className="max-w-6xl mx-auto"
           >
             <motion.h2 variants={itemVariants} className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-text-primary mb-12 text-center">
-              Why Work <span className="gradient-text">With Me</span>
+              {t('services.whyWorkWithMe')}
             </motion.h2>
             
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -446,17 +492,17 @@ const Services = () => {
             className="max-w-4xl mx-auto text-center"
           >
             <motion.h2 variants={itemVariants} className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-text-primary mb-6">
-              Project <span className="gradient-text">Inquiry</span>
+              {t('services.projectInquiry')}
             </motion.h2>
-            
+
             <motion.p variants={itemVariants} className="text-lg text-text-secondary mb-8 max-w-2xl mx-auto leading-relaxed">
-              Every project is unique. I'd be happy to discuss your requirements and provide an estimate based on the scope and complexity of your needs.
+              {t('services.inquiryDescription')}
             </motion.p>
 
             <motion.div variants={itemVariants}>
               <Link to="/contact">
                 <Button variant="primary" size="lg" className="group">
-                  Request a Project Discussion
+                  {t('services.requestDiscussion')}
                   <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={20} />
                 </Button>
               </Link>
@@ -476,7 +522,7 @@ const Services = () => {
             className="max-w-3xl mx-auto"
           >
             <motion.h2 variants={itemVariants} className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-text-primary mb-12 text-center">
-              Frequently Asked <span className="gradient-text">Questions</span>
+              {t('services.faqTitle')}
             </motion.h2>
             
             <div className="space-y-4">
@@ -530,23 +576,23 @@ const Services = () => {
             className="max-w-4xl mx-auto text-center"
           >
             <motion.h2 variants={itemVariants} className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-text-primary mb-6">
-              Have a Project in <span className="gradient-text">Mind</span>?
+              {t('services.haveProject')}
             </motion.h2>
-            
+
             <motion.p variants={itemVariants} className="text-lg text-text-secondary mb-8 max-w-2xl mx-auto">
-              Let's discuss your idea and explore how we can turn it into a practical digital solution.
+              {t('hero.contactMe')}
             </motion.p>
 
             <motion.div variants={itemVariants} className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link to="/contact">
                 <Button variant="primary" size="lg" className="group">
-                  Start a Project
+                  {t('services.startProject')}
                   <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={20} />
                 </Button>
               </Link>
               <Link to="/projects">
                 <Button variant="secondary" size="lg" className="group">
-                  Explore My Projects
+                  {t('services.exploreProjects')}
                   <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" size={20} />
                 </Button>
               </Link>

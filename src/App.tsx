@@ -1,8 +1,10 @@
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { useEffect } from 'react'
-import { ThemeProvider } from './contexts/ThemeContext'
+import { LanguageProvider } from './contexts/LanguageContext'
 import Navbar from './components/Navigation/Navbar'
 import Footer from './components/Layout/Footer'
+import ScrollToTop from './components/UI/ScrollToTop'
+import FloatingContact from './components/FloatingContact'
 import HeroSection from './sections/home/HeroSection'
 import AboutPreview from './sections/home/AboutPreview'
 import FeaturedProjectsPreview from './sections/home/FeaturedProjectsPreview'
@@ -15,7 +17,7 @@ import Skills from './pages/Skills'
 import Services from './pages/Services'
 import Contact from './pages/Contact'
 
-function ScrollToTop() {
+function ScrollToTopOnRouteChange() {
   const { pathname } = useLocation()
 
   useEffect(() => {
@@ -27,9 +29,10 @@ function ScrollToTop() {
 
 function App() {
   return (
-    <ThemeProvider>
+    <LanguageProvider>
       <div className="min-h-screen flex flex-col">
         <Navbar />
+        <ScrollToTopOnRouteChange />
         <ScrollToTop />
         <main className="flex-1 pt-16">
           <Routes>
@@ -54,8 +57,9 @@ function App() {
           </Routes>
         </main>
         <Footer />
+        <FloatingContact />
       </div>
-    </ThemeProvider>
+    </LanguageProvider>
   )
 }
 

@@ -1,9 +1,11 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Code, Database, Network, Cpu } from 'lucide-react'
+import { ArrowRight, Code, Database, Globe, Cpu } from 'lucide-react'
 import useScrollReveal from '../../hooks/useScrollReveal'
+import { useTranslation } from '../../contexts/LanguageContext'
 
 const AboutPreview = () => {
+  const { t } = useTranslation()
   const { ref, isInView } = useScrollReveal()
 
   const containerVariants = {
@@ -29,10 +31,10 @@ const AboutPreview = () => {
   }
 
   const interests = [
-    { icon: Code, title: 'Programming', description: 'Building efficient and elegant solutions' },
-    { icon: Database, title: 'Data Science', description: 'Exploring machine learning and analytics' },
-    { icon: Network, title: 'Networking', description: 'Understanding system architecture' },
-    { icon: Cpu, title: 'Software Projects', description: 'Creating practical applications' },
+    { icon: Code, title: t('home.about.programming'), description: t('home.about.programmingDesc') },
+    { icon: Globe, title: t('home.about.webDev'), description: t('home.about.webDevDesc') },
+    { icon: Database, title: t('home.about.dataScience'), description: t('home.about.dataScienceDesc') },
+    { icon: Cpu, title: t('home.about.softwareProjects'), description: t('home.about.softwareProjectsDesc') },
   ]
 
   return (
@@ -53,7 +55,7 @@ const AboutPreview = () => {
           {/* Section Header */}
           <motion.div variants={itemVariants} className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-display font-bold text-text-primary mb-4">
-              About <span className="gradient-text">Me</span>
+              {t('home.about.title')}
             </h2>
             <div className="w-24 h-1 bg-gradient-to-r from-accent-blue to-accent-violet mx-auto rounded-full" />
           </motion.div>
@@ -63,21 +65,21 @@ const AboutPreview = () => {
             {/* Left - Text Content */}
             <motion.div variants={itemVariants} className="space-y-4 md:space-y-6">
               <p className="text-base md:text-lg text-text-secondary leading-relaxed text-justify">
-                I'm a <span className="text-accent-blue font-semibold">Computer Science student</span> with a deep passion for programming and software development. My journey began with curiosity about how technology works, and it has evolved into a commitment to building practical, user-friendly solutions.
+                {t('home.about.paragraph1')}
               </p>
 
               <p className="text-base md:text-lg text-text-secondary leading-relaxed text-justify">
-                I specialize in <span className="text-accent-violet font-semibold">web development</span> and have a growing interest in <span className="text-accent-blue font-semibold">Data Science</span> and <span className="text-accent-violet font-semibold">Networking</span>. I believe in continuous learning and applying knowledge to create meaningful software projects.
+                {t('home.about.paragraph2')}
               </p>
 
               <p className="text-base md:text-lg text-text-secondary leading-relaxed text-justify">
-                Whether it's developing web applications, analyzing data, or understanding network systems, I'm driven by the desire to solve real-world problems through technology.
+                {t('home.about.paragraph3')}
               </p>
 
               <motion.div variants={itemVariants} className="pt-4">
                 <Link to="/about">
                   <button className="inline-flex items-center gap-2 px-6 py-3 bg-accent-blue text-white font-medium rounded-md hover:bg-accent-blue/90 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">
-                    <span>Discover More About Me</span>
+                    <span>{t('home.about.discoverMore')}</span>
                     <ArrowRight size={18} className="hover:translate-x-0.5 transition-transform" />
                   </button>
                 </Link>
