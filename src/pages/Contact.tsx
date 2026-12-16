@@ -184,7 +184,7 @@ const Contact = () => {
 
     try {
       // Encode form data for Netlify Forms
-      const formData = new FormData()
+      const formData = new URLSearchParams()
       formData.append('form-name', 'contact')
       formData.append('fullName', formState.fullName)
       formData.append('email', formState.email)
@@ -193,11 +193,11 @@ const Contact = () => {
       formData.append('budget', formState.budget)
       formData.append('message', formState.message)
 
-      // Submit to Netlify Forms
+      // Submit to Netlify Forms using POST with proper encoding
       const response = await fetch('/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(formData as any).toString(),
+        body: formData.toString(),
       })
 
       if (response.ok) {
@@ -213,9 +213,12 @@ const Contact = () => {
         })
         generateCaptcha()
       } else {
-        throw new Error('Failed to send message')
+        const errorText = await response.text()
+        console.error('Form submission error:', errorText)
+        throw new Error('Failed to send message. Please try again.')
       }
     } catch (error) {
+      console.error('Form submission error:', error)
       setSubmitError(error instanceof Error ? error.message : 'Failed to send message. Please try again.')
     } finally {
       setIsSubmitting(false)
