@@ -183,23 +183,22 @@ const Contact = () => {
     setSubmitError('')
 
     try {
-      // Call Netlify serverless function
-      const response = await fetch('/.netlify/functions/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          fullName: formState.fullName,
-          email: formState.email,
-          subject: formState.subject,
-          projectType: formState.projectType,
-          budget: formState.budget,
-          message: formState.message,
-        }),
-      })
+      // Encode form data for Netlify Forms
+      const formData = new FormData()
+      formData.append('form-name', 'contact')
+      formData.append('fullName', formState.fullName)
+      formData.append('email', formState.email)
+      formData.append('subject', formState.subject)
+      formData.append('projectType', formState.projectType)
+      formData.append('budget', formState.budget)
+      formData.append('message', formState.message)
 
-      const data = await response.json()
+      // Submit to Netlify Forms
+      const response = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(formData as any).toString(),
+      })
 
       if (response.ok) {
         setSubmitSuccess(true)
@@ -214,7 +213,7 @@ const Contact = () => {
         })
         generateCaptcha()
       } else {
-        throw new Error(data.error || 'Failed to send message')
+        throw new Error('Failed to send message')
       }
     } catch (error) {
       setSubmitError(error instanceof Error ? error.message : 'Failed to send message. Please try again.')
@@ -357,7 +356,17 @@ const Contact = () => {
             </motion.h2>
             
             <motion.div variants={itemVariants}>
-              <form onSubmit={handleSubmit} className="relative bg-background-secondary/30 backdrop-blur-sm p-8 md:p-16 rounded-2xl" dir={isRTL ? 'rtl' : 'ltr'}>
+              <form 
+                onSubmit={handleSubmit} 
+                className="relative bg-background-secondary/30 backdrop-blur-sm p-8 md:p-16 rounded-2xl" 
+                dir={isRTL ? 'rtl' : 'ltr'}
+                name="contact"
+                method="POST"
+                data-netlify="true"
+              >
+                {/* Netlify Forms hidden input */}
+                <input type="hidden" name="form-name" value="contact" />
+                
                 {/* Honeypot field for bot detection */}
                 <input
                   type="text"
