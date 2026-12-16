@@ -183,21 +183,18 @@ const Contact = () => {
     setSubmitError('')
 
     try {
-      // Encode form data for Netlify Forms
-      const formData = new URLSearchParams()
-      formData.append('form-name', 'contact')
-      formData.append('fullName', formState.fullName)
+      // Submit to Formsubmit
+      const formData = new FormData()
+      formData.append('name', formState.fullName)
       formData.append('email', formState.email)
       formData.append('subject', formState.subject)
       formData.append('projectType', formState.projectType)
       formData.append('budget', formState.budget)
       formData.append('message', formState.message)
 
-      // Submit to Netlify Forms using POST with proper encoding
-      const response = await fetch('/', {
+      const response = await fetch('https://formsubmit.co/sayednezamuddinhashimi@gmail.com', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: formData.toString(),
+        body: formData,
       })
 
       if (response.ok) {
@@ -213,8 +210,6 @@ const Contact = () => {
         })
         generateCaptcha()
       } else {
-        const errorText = await response.text()
-        console.error('Form submission error:', errorText)
         throw new Error('Failed to send message. Please try again.')
       }
     } catch (error) {
@@ -363,17 +358,18 @@ const Contact = () => {
                 onSubmit={handleSubmit} 
                 className="relative bg-background-secondary/30 backdrop-blur-sm p-8 md:p-16 rounded-2xl" 
                 dir={isRTL ? 'rtl' : 'ltr'}
-                name="contact"
+                action="https://formsubmit.co/sayednezamuddinhashimi@gmail.com"
                 method="POST"
-                data-netlify="true"
               >
-                {/* Netlify Forms hidden input */}
-                <input type="hidden" name="form-name" value="contact" />
+                {/* Formsubmit hidden fields */}
+                <input type="hidden" name="_subject" value="New Contact Form Submission from Portfolio" />
+                <input type="hidden" name="_captcha" value="false" />
+                <input type="hidden" name="_template" value="table" />
                 
                 {/* Honeypot field for bot detection */}
                 <input
                   type="text"
-                  name="website"
+                  name="_honey"
                   className="sr-only"
                   tabIndex={-1}
                   autoComplete="off"
