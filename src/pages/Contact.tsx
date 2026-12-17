@@ -183,7 +183,7 @@ const Contact = () => {
     setSubmitError('')
 
     try {
-      // Submit to Formsubmit
+      // Submit to Formsubmit with proper AJAX handling
       const formData = new FormData()
       formData.append('name', formState.fullName)
       formData.append('email', formState.email)
@@ -191,13 +191,18 @@ const Contact = () => {
       formData.append('projectType', formState.projectType)
       formData.append('budget', formState.budget)
       formData.append('message', formState.message)
+      formData.append('_subject', 'New Contact Form Submission from Portfolio')
+      formData.append('_captcha', 'false')
+      formData.append('_template', 'table')
 
-      const response = await fetch('https://formsubmit.co/sayednezamuddinhashimi@gmail.com', {
+      const response = await fetch('https://formsubmit.co/ajax/sayednezamuddinhashimi@gmail.com', {
         method: 'POST',
         body: formData,
       })
 
-      if (response.ok) {
+      const data = await response.json()
+
+      if (data.success) {
         setSubmitSuccess(true)
         setFormState({
           fullName: '',
@@ -210,7 +215,7 @@ const Contact = () => {
         })
         generateCaptcha()
       } else {
-        throw new Error('Failed to send message. Please try again.')
+        throw new Error(data.message || 'Failed to send message. Please try again.')
       }
     } catch (error) {
       console.error('Form submission error:', error)
@@ -358,14 +363,7 @@ const Contact = () => {
                 onSubmit={handleSubmit} 
                 className="relative bg-background-secondary/30 backdrop-blur-sm p-8 md:p-16 rounded-2xl" 
                 dir={isRTL ? 'rtl' : 'ltr'}
-                action="https://formsubmit.co/sayednezamuddinhashimi@gmail.com"
-                method="POST"
               >
-                {/* Formsubmit hidden fields */}
-                <input type="hidden" name="_subject" value="New Contact Form Submission from Portfolio" />
-                <input type="hidden" name="_captcha" value="false" />
-                <input type="hidden" name="_template" value="table" />
-                
                 {/* Honeypot field for bot detection */}
                 <input
                   type="text"
